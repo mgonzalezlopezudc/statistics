@@ -1,8 +1,8 @@
 version 3
-run Step10C-0-20261118-18:59:18-5538
+run Step10C-0-20261129-15:12:28-315209
 attr configname Step10C
-attr datetime 20261118-18:59:18
-attr datetimef 20261118-185918
+attr datetime 20261129-15:12:28
+attr datetimef 20261129-151228
 attr experiment Step10C
 attr inifile omnetpp.ini
 attr iterationvars ""
@@ -10,27 +10,33 @@ attr iterationvarsd ""
 attr iterationvarsf ""
 attr measurement ""
 attr network ConfiguratorD
-attr processid 5538
+attr processid 315209
 attr repetition 0
 attr replication #0
 attr resultdir results
 attr runnumber 0
 attr seedset 0
 config **.param-recording false
-config image-path /home/runner/work/inet/inet/inet/images
+config image-path /opt/workspace-opt/inet-manet-rebase-20261128.jiamCT/model/images
 config output-scalar-file results/omnetpp.ini-Step10C-#0.sca
 config output-scalar-precision 17
 config output-vector-file results/omnetpp.ini-Step10C-#0.vec
 config output-vector-precision 17
 config record-eventlog false
 config sim-time-limit 100s
+config sim-time-limit 100s
 config extends Step10B
 config description "Completely wireless network, routing tables unconfigured, using AODV routing"
 config *.host1.numApps 1
 config *.host1.app[0].typename PingApp
 config *.host1.app[*].destAddr "\"host7\""
+config sim-time-limit 100s
+config extends Step10A
+config description "Completely wireless network, routing tables unconfigured, prepared for MANET routing"
 config *.configurator.addStaticRoutes false
+config sim-time-limit 100s
 config network ConfiguratorD
+config description "Completely wireless network, static routing based on error rate metric"
 config *.configurator.config "xmldoc(\"step10a.xml\")"
 config *.*.wlan[*].bitrate 54Mbps
 config *.*.wlan[*].radio.transmitter.power 1mW
@@ -39,6 +45,7 @@ config *.visualizer.routingTableVisualizer.labelFormat "\"\""
 config *.visualizer.routingTableVisualizer.lineShiftMode "\"none\""
 config *.visualizer.routingTableVisualizer.destinationFilter "\"*\""
 config *.visualizer.mediumVisualizer.displayCommunicationRanges true
+config description (abstract)
 config *.configurator.dumpAddresses true
 config *.configurator.dumpTopology true
 config *.configurator.dumpLinks true
@@ -1091,13 +1098,13 @@ scalar ConfiguratorD.host1.wlan[0].radio symbolErrorRate:histogram:underflows 0
 scalar ConfiguratorD.host1.wlan[0].radio symbolErrorRate:histogram:overflows 0
 scalar ConfiguratorD.host1.app[0] rtt:histogram:count 100
 scalar ConfiguratorD.host1.app[0] rtt:histogram:sumweights 100
-scalar ConfiguratorD.host1.app[0] rtt:histogram:mean 0.012331982653319999
-scalar ConfiguratorD.host1.app[0] rtt:histogram:stddev 0.08270731020820747
+scalar ConfiguratorD.host1.app[0] rtt:histogram:mean 0.012404707231059998
+scalar ConfiguratorD.host1.app[0] rtt:histogram:stddev 0.08343454138812263
 scalar ConfiguratorD.host1.app[0] rtt:histogram:min 0.002930712034
-scalar ConfiguratorD.host1.app[0] rtt:histogram:max 0.831117773966
-scalar ConfiguratorD.host1.app[0] rtt:histogram:numbins 52
+scalar ConfiguratorD.host1.app[0] rtt:histogram:max 0.8383902317399999
+scalar ConfiguratorD.host1.app[0] rtt:histogram:numbins 53
 scalar ConfiguratorD.host1.app[0] rtt:histogram:rangemin 0
-scalar ConfiguratorD.host1.app[0] rtt:histogram:rangemax 1.04
+scalar ConfiguratorD.host1.app[0] rtt:histogram:rangemax 1.06
 scalar ConfiguratorD.host1.app[0] rtt:histogram:underflows 0
 scalar ConfiguratorD.host1.app[0] rtt:histogram:overflows 0
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:histogram:count 2
@@ -2525,12 +2532,12 @@ bin	0	0
 bin	1	0
 statistic ConfiguratorD.host1.app[0] rtt:histogram
 field count 100
-field mean 0.012331982653319999
-field stddev 0.08270731020820747
+field mean 0.012404707231059998
+field stddev 0.08343454138812263
 field min 0.002930712034
-field max 0.831117773966
-field sum 1.233198265332
-field sqrsum 0.6924171966419679
+field max 0.8383902317399999
+field sum 1.240470723106
+field sqrsum 0.7045586231168197
 bin	-inf	0
 bin	0	99
 bin	0.02	0
@@ -2585,6 +2592,7 @@ bin	0.98	0
 bin	1	0
 bin	1.02	0
 bin	1.04	0
+bin	1.06	0
 statistic ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:histogram
 field count 2
 field mean 0
@@ -6900,7 +6908,7 @@ scalar ConfiguratorD.host1.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packet
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):stddev 53.131677221579494
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):min 14
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):max 120
-scalar ConfiguratorD.host1.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):starttime 1.6714228060220002
+scalar ConfiguratorD.host1.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):starttime 1.6786952637960002
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):endtime 99.84888045612402
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):count 3
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):sum 264
@@ -6910,7 +6918,7 @@ scalar ConfiguratorD.host1.wlan[0].mac.dcf packetSentToPeerMulticast:vector(pack
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):min 88
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):max 88
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):starttime 0.8469522186980002
-scalar ConfiguratorD.host1.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):endtime 1.6466757842900004
+scalar ConfiguratorD.host1.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):endtime 1.6539482420640004
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):count 3
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):sum 264
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):sumweights 3
@@ -6919,7 +6927,7 @@ scalar ConfiguratorD.host1.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(pack
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):min 88
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):max 88
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):starttime 0.8469522186980002
-scalar ConfiguratorD.host1.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):endtime 1.6466757842900004
+scalar ConfiguratorD.host1.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):endtime 1.6539482420640004
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetSentToPeerWithRetry:vector(packetBytes):count 0
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetSentToPeerWithRetry:vector(packetBytes):sum 0
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetSentToPeerWithRetry:vector(packetBytes):sumweights 0
@@ -6954,7 +6962,7 @@ scalar ConfiguratorD.host1.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes):stddev 53.013562518899576
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes):min 14
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes):max 120
-scalar ConfiguratorD.host1.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes):starttime 1.6713788060220003
+scalar ConfiguratorD.host1.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes):starttime 1.6786512637960003
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes):endtime 99.84883645612402
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):count 3
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):sum 264
@@ -6964,7 +6972,7 @@ scalar ConfiguratorD.host1.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vecto
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):min 88
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):max 88
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):starttime 0.8498352834250001
-scalar ConfiguratorD.host1.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):endtime 1.6507231799600004
+scalar ConfiguratorD.host1.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):endtime 1.6579956377340004
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):count 3
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):sum 264
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):sumweights 3
@@ -6973,7 +6981,7 @@ scalar ConfiguratorD.host1.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vecto
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):min 88
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):max 88
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):starttime 0.8498352834250001
-scalar ConfiguratorD.host1.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):endtime 1.6507231799600004
+scalar ConfiguratorD.host1.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):endtime 1.6579956377340004
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetReceivedFromPeerWithRetry:vector(packetBytes):count 0
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetReceivedFromPeerWithRetry:vector(packetBytes):sum 0
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetReceivedFromPeerWithRetry:vector(packetBytes):sumweights 0
@@ -6999,7 +7007,7 @@ scalar ConfiguratorD.host1.wlan[0].mac.dcf packetDrop:vector(packetBytes):mean 6
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetDrop:vector(packetBytes):stddev 53.131677221579494
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetDrop:vector(packetBytes):min 14
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetDrop:vector(packetBytes):max 120
-scalar ConfiguratorD.host1.wlan[0].mac.dcf packetDrop:vector(packetBytes):starttime 1.6683203274100005
+scalar ConfiguratorD.host1.wlan[0].mac.dcf packetDrop:vector(packetBytes):starttime 1.6755927851840002
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetDrop:vector(packetBytes):endtime 99.84826045612402
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):count 201
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):sum 13414
@@ -7008,7 +7016,7 @@ scalar ConfiguratorD.host1.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(pac
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):stddev 53.131677221579494
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):min 14
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):max 120
-scalar ConfiguratorD.host1.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):starttime 1.6683203274100005
+scalar ConfiguratorD.host1.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):starttime 1.6755927851840002
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):endtime 99.84826045612402
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetDropQueueOverflow:vector(packetBytes):count 0
 scalar ConfiguratorD.host1.wlan[0].mac.dcf packetDropQueueOverflow:vector(packetBytes):sum 0
@@ -7053,7 +7061,7 @@ scalar ConfiguratorD.host1.wlan[0].mac.rx nav:vector:mean 1.4666666666666668e-05
 scalar ConfiguratorD.host1.wlan[0].mac.rx nav:vector:stddev 2.075910538332715e-05
 scalar ConfiguratorD.host1.wlan[0].mac.rx nav:vector:min 0
 scalar ConfiguratorD.host1.wlan[0].mac.rx nav:vector:max 4.4e-05
-scalar ConfiguratorD.host1.wlan[0].mac.rx nav:vector:starttime 1.6718188060220003
+scalar ConfiguratorD.host1.wlan[0].mac.rx nav:vector:starttime 1.6790912637960003
 scalar ConfiguratorD.host1.wlan[0].mac.rx nav:vector:endtime 99.84491658599802
 scalar ConfiguratorD.host1.wlan[0].mac packetSentToUpper:vector(packetBytes):count 104
 scalar ConfiguratorD.host1.wlan[0].mac packetSentToUpper:vector(packetBytes):sum 9436
@@ -7134,7 +7142,7 @@ scalar ConfiguratorD.host1.wlan[0].mac packetDrop:vector(packetBytes):mean 66.73
 scalar ConfiguratorD.host1.wlan[0].mac packetDrop:vector(packetBytes):stddev 53.131677221579494
 scalar ConfiguratorD.host1.wlan[0].mac packetDrop:vector(packetBytes):min 14
 scalar ConfiguratorD.host1.wlan[0].mac packetDrop:vector(packetBytes):max 120
-scalar ConfiguratorD.host1.wlan[0].mac packetDrop:vector(packetBytes):starttime 1.6683203274100005
+scalar ConfiguratorD.host1.wlan[0].mac packetDrop:vector(packetBytes):starttime 1.6755927851840002
 scalar ConfiguratorD.host1.wlan[0].mac packetDrop:vector(packetBytes):endtime 99.84826045612402
 scalar ConfiguratorD.host1.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):count 0
 scalar ConfiguratorD.host1.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):sum 0
@@ -7152,7 +7160,7 @@ scalar ConfiguratorD.host1.wlan[0].mac packetDropNotAddressedToUs:vector(packetB
 scalar ConfiguratorD.host1.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):stddev 53.131677221579494
 scalar ConfiguratorD.host1.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):min 14
 scalar ConfiguratorD.host1.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):max 120
-scalar ConfiguratorD.host1.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):starttime 1.6683203274100005
+scalar ConfiguratorD.host1.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):starttime 1.6755927851840002
 scalar ConfiguratorD.host1.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):endtime 99.84826045612402
 scalar ConfiguratorD.host1.wlan[0].mac packetDropQueueOverflow:vector(packetBytes):count 0
 scalar ConfiguratorD.host1.wlan[0].mac packetDropQueueOverflow:vector(packetBytes):sum 0
@@ -7324,7 +7332,7 @@ scalar ConfiguratorD.host1.udp packetSent:vector(packetBytes):stddev 0
 scalar ConfiguratorD.host1.udp packetSent:vector(packetBytes):min 32
 scalar ConfiguratorD.host1.udp packetSent:vector(packetBytes):max 32
 scalar ConfiguratorD.host1.udp packetSent:vector(packetBytes):starttime 0.8469102186980002
-scalar ConfiguratorD.host1.udp packetSent:vector(packetBytes):endtime 1.6466337842900005
+scalar ConfiguratorD.host1.udp packetSent:vector(packetBytes):endtime 1.6539062420640003
 scalar ConfiguratorD.host1.udp outgoingDataRate:vector:count 1000
 scalar ConfiguratorD.host1.udp outgoingDataRate:vector:sum 7680
 scalar ConfiguratorD.host1.udp outgoingDataRate:vector:sumweights 1000
@@ -7342,7 +7350,7 @@ scalar ConfiguratorD.host1.udp packetReceived:vector(packetBytes):stddev 2
 scalar ConfiguratorD.host1.udp packetReceived:vector(packetBytes):min 28
 scalar ConfiguratorD.host1.udp packetReceived:vector(packetBytes):max 32
 scalar ConfiguratorD.host1.udp packetReceived:vector(packetBytes):starttime 0.8498352834250001
-scalar ConfiguratorD.host1.udp packetReceived:vector(packetBytes):endtime 1.6713788060220003
+scalar ConfiguratorD.host1.udp packetReceived:vector(packetBytes):endtime 1.6786512637960003
 scalar ConfiguratorD.host1.udp passedUpPk:vector(count):count 5
 scalar ConfiguratorD.host1.udp passedUpPk:vector(count):sum 10
 scalar ConfiguratorD.host1.udp passedUpPk:vector(count):sumweights 5
@@ -7351,7 +7359,7 @@ scalar ConfiguratorD.host1.udp passedUpPk:vector(count):stddev 1.581138830084189
 scalar ConfiguratorD.host1.udp passedUpPk:vector(count):min 0
 scalar ConfiguratorD.host1.udp passedUpPk:vector(count):max 4
 scalar ConfiguratorD.host1.udp passedUpPk:vector(count):starttime 0
-scalar ConfiguratorD.host1.udp passedUpPk:vector(count):endtime 1.6713788060220003
+scalar ConfiguratorD.host1.udp passedUpPk:vector(count):endtime 1.6786512637960003
 scalar ConfiguratorD.host1.udp droppedPkWrongPort:vector(count):count 1
 scalar ConfiguratorD.host1.udp droppedPkWrongPort:vector(count):sum 0
 scalar ConfiguratorD.host1.udp droppedPkWrongPort:vector(count):sumweights 1
@@ -7371,13 +7379,13 @@ scalar ConfiguratorD.host1.udp droppedPkBadChecksum:vector(count):max 0
 scalar ConfiguratorD.host1.udp droppedPkBadChecksum:vector(count):starttime 0
 scalar ConfiguratorD.host1.udp droppedPkBadChecksum:vector(count):endtime 0
 scalar ConfiguratorD.host1.app[0] rtt:vector:count 100
-scalar ConfiguratorD.host1.app[0] rtt:vector:sum 1.233198265332
+scalar ConfiguratorD.host1.app[0] rtt:vector:sum 1.240470723106
 scalar ConfiguratorD.host1.app[0] rtt:vector:sumweights 100
-scalar ConfiguratorD.host1.app[0] rtt:vector:mean 0.012331982653319999
-scalar ConfiguratorD.host1.app[0] rtt:vector:stddev 0.08270731020820747
+scalar ConfiguratorD.host1.app[0] rtt:vector:mean 0.012404707231059998
+scalar ConfiguratorD.host1.app[0] rtt:vector:stddev 0.08343454138812263
 scalar ConfiguratorD.host1.app[0] rtt:vector:min 0.002930712034
-scalar ConfiguratorD.host1.app[0] rtt:vector:max 0.831117773966
-scalar ConfiguratorD.host1.app[0] rtt:vector:starttime 1.6753835180560004
+scalar ConfiguratorD.host1.app[0] rtt:vector:max 0.8383902317399999
+scalar ConfiguratorD.host1.app[0] rtt:vector:starttime 1.6826559758300004
 scalar ConfiguratorD.host1.app[0] rtt:vector:endtime 99.84883645612402
 scalar ConfiguratorD.host1.app[0] numLost:vector:count 0
 scalar ConfiguratorD.host1.app[0] numLost:vector:sum 0
@@ -7413,7 +7421,7 @@ scalar ConfiguratorD.host1.app[0] pingRxSeq:vector:mean 49.5
 scalar ConfiguratorD.host1.app[0] pingRxSeq:vector:stddev 29.011491975882016
 scalar ConfiguratorD.host1.app[0] pingRxSeq:vector:min 0
 scalar ConfiguratorD.host1.app[0] pingRxSeq:vector:max 99
-scalar ConfiguratorD.host1.app[0] pingRxSeq:vector:starttime 1.6753835180560004
+scalar ConfiguratorD.host1.app[0] pingRxSeq:vector:starttime 1.6826559758300004
 scalar ConfiguratorD.host1.app[0] pingRxSeq:vector:endtime 99.84883645612402
 scalar ConfiguratorD.host2.lo[0].lo rcvdPkFromHl:vector(packetBytes):count 0
 scalar ConfiguratorD.host2.lo[0].lo rcvdPkFromHl:vector(packetBytes):sum 0
@@ -7459,7 +7467,7 @@ scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue queueLengt
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue queueLength:vector:min 0
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue queueLength:vector:max 1
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue queueLength:vector:starttime 0
-scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue queueLength:vector:endtime 1.6539594098560002
+scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue queueLength:vector:endtime 1.6612318676300004
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue queueBitLength:vector:count 9
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue queueBitLength:vector:sum 1408
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue queueBitLength:vector:sumweights 9
@@ -7468,7 +7476,7 @@ scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue queueBitLe
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue queueBitLength:vector:min 0
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue queueBitLength:vector:max 704
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue queueBitLength:vector:starttime 0
-scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue queueBitLength:vector:endtime 1.6539594098560002
+scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue queueBitLength:vector:endtime 1.6612318676300004
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:vector:count 2
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:vector:sum 0
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:vector:sumweights 2
@@ -7476,8 +7484,8 @@ scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTi
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:vector:stddev 0
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:vector:min 0
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:vector:max 0
-scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:vector:starttime 1.1716674275200003
-scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:vector:endtime 1.6539594098560002
+scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:vector:starttime 1.1743119021280002
+scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:vector:endtime 1.6612318676300004
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector:count 2
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector:sum 1408
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector:sumweights 2
@@ -7485,8 +7493,8 @@ scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPa
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector:stddev 0
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector:min 704
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector:max 704
-scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector:starttime 1.1716674275200003
-scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector:endtime 1.6539594098560002
+scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector:starttime 1.1743119021280002
+scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector:endtime 1.6612318676300004
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue incomingDataRate:vector:count 1000
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue incomingDataRate:vector:sum 14080.000000000002
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue incomingDataRate:vector:sumweights 1000
@@ -7503,8 +7511,8 @@ scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPa
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:vector:stddev 0
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:vector:min 704
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:vector:max 704
-scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:vector:starttime 1.1716674275200003
-scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:vector:endtime 1.6539594098560002
+scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:vector:starttime 1.1743119021280002
+scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:vector:endtime 1.6612318676300004
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingDataRate:vector:count 1000
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingDataRate:vector:sum 14080.000000000002
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingDataRate:vector:sumweights 1000
@@ -7557,8 +7565,8 @@ scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.inProgressFrames queuei
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:vector:stddev 0
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:vector:min 4.2e-05
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:vector:max 4.2e-05
-scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:vector:starttime 1.1717094275200004
-scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:vector:endtime 1.6540014098560003
+scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:vector:starttime 1.1743539021280003
+scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:vector:endtime 1.6612738676300005
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.inProgressFrames queueLength:vector:count 6
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.inProgressFrames queueLength:vector:sum 2
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.inProgressFrames queueLength:vector:sumweights 6
@@ -7567,7 +7575,7 @@ scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.inProgressFrames queueL
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.inProgressFrames queueLength:vector:min 0
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.inProgressFrames queueLength:vector:max 1
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.inProgressFrames queueLength:vector:starttime 0
-scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.inProgressFrames queueLength:vector:endtime 1.6540014098560003
+scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.inProgressFrames queueLength:vector:endtime 1.6612738676300005
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.contention backoffPeriodGenerated:vector:count 2
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.contention backoffPeriodGenerated:vector:sum 31
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.contention backoffPeriodGenerated:vector:sumweights 2
@@ -7575,8 +7583,8 @@ scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.contention backoffPerio
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.contention backoffPeriodGenerated:vector:stddev 20.506096654409877
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.contention backoffPeriodGenerated:vector:min 1
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.contention backoffPeriodGenerated:vector:max 30
-scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.contention backoffPeriodGenerated:vector:starttime 1.1716674275200003
-scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.contention backoffPeriodGenerated:vector:endtime 1.6539594098560002
+scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.contention backoffPeriodGenerated:vector:starttime 1.1743119021280002
+scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.contention backoffPeriodGenerated:vector:endtime 1.6612318676300004
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.contention backoffActive:vector:count 6
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.contention backoffActive:vector:sum 2
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.contention backoffActive:vector:sumweights 6
@@ -7585,7 +7593,7 @@ scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.contention backoffActiv
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.contention backoffActive:vector:min 0
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.contention backoffActive:vector:max 1
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.contention backoffActive:vector:starttime 0
-scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.contention backoffActive:vector:endtime 1.6539594098560002
+scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.contention backoffActive:vector:endtime 1.6612318676300004
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.contention stateChanged:vector:count 4054
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.contention stateChanged:vector:sum 8
 scalar ConfiguratorD.host2.wlan[0].mac.dcf.channelAccess.contention stateChanged:vector:sumweights 4054
@@ -7620,8 +7628,8 @@ scalar ConfiguratorD.host2.wlan[0].mac.dcf packetSentToPeer:vector(packetBytes):
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetSentToPeer:vector(packetBytes):stddev 0
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetSentToPeer:vector(packetBytes):min 88
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetSentToPeer:vector(packetBytes):max 88
-scalar ConfiguratorD.host2.wlan[0].mac.dcf packetSentToPeer:vector(packetBytes):starttime 1.1717094275200004
-scalar ConfiguratorD.host2.wlan[0].mac.dcf packetSentToPeer:vector(packetBytes):endtime 1.6540014098560003
+scalar ConfiguratorD.host2.wlan[0].mac.dcf packetSentToPeer:vector(packetBytes):starttime 1.1743539021280003
+scalar ConfiguratorD.host2.wlan[0].mac.dcf packetSentToPeer:vector(packetBytes):endtime 1.6612738676300005
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):count 0
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):sum 0
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):sumweights 0
@@ -7638,8 +7646,8 @@ scalar ConfiguratorD.host2.wlan[0].mac.dcf packetSentToPeerMulticast:vector(pack
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):stddev 0
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):min 88
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):max 88
-scalar ConfiguratorD.host2.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):starttime 1.1717094275200004
-scalar ConfiguratorD.host2.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):endtime 1.6540014098560003
+scalar ConfiguratorD.host2.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):starttime 1.1743539021280003
+scalar ConfiguratorD.host2.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):endtime 1.6612738676300005
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):count 2
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):sum 176
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):sumweights 2
@@ -7647,8 +7655,8 @@ scalar ConfiguratorD.host2.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(pack
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):stddev 0
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):min 88
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):max 88
-scalar ConfiguratorD.host2.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):starttime 1.1717094275200004
-scalar ConfiguratorD.host2.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):endtime 1.6540014098560003
+scalar ConfiguratorD.host2.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):starttime 1.1743539021280003
+scalar ConfiguratorD.host2.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):endtime 1.6612738676300005
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetSentToPeerWithRetry:vector(packetBytes):count 0
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetSentToPeerWithRetry:vector(packetBytes):sum 0
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetSentToPeerWithRetry:vector(packetBytes):sumweights 0
@@ -7665,8 +7673,8 @@ scalar ConfiguratorD.host2.wlan[0].mac.dcf packetSentToPeerWithoutRetry:vector(p
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetSentToPeerWithoutRetry:vector(packetBytes):stddev 0
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetSentToPeerWithoutRetry:vector(packetBytes):min 88
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetSentToPeerWithoutRetry:vector(packetBytes):max 88
-scalar ConfiguratorD.host2.wlan[0].mac.dcf packetSentToPeerWithoutRetry:vector(packetBytes):starttime 1.1717094275200004
-scalar ConfiguratorD.host2.wlan[0].mac.dcf packetSentToPeerWithoutRetry:vector(packetBytes):endtime 1.6540014098560003
+scalar ConfiguratorD.host2.wlan[0].mac.dcf packetSentToPeerWithoutRetry:vector(packetBytes):starttime 1.1743539021280003
+scalar ConfiguratorD.host2.wlan[0].mac.dcf packetSentToPeerWithoutRetry:vector(packetBytes):endtime 1.6612738676300005
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetReceivedFromPeer:vector(packetBytes):count 4
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetReceivedFromPeer:vector(packetBytes):sum 352
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetReceivedFromPeer:vector(packetBytes):sumweights 4
@@ -7674,8 +7682,8 @@ scalar ConfiguratorD.host2.wlan[0].mac.dcf packetReceivedFromPeer:vector(packetB
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetReceivedFromPeer:vector(packetBytes):stddev 0
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetReceivedFromPeer:vector(packetBytes):min 88
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetReceivedFromPeer:vector(packetBytes):max 88
-scalar ConfiguratorD.host2.wlan[0].mac.dcf packetReceivedFromPeer:vector(packetBytes):starttime 1.1698262198330003
-scalar ConfiguratorD.host2.wlan[0].mac.dcf packetReceivedFromPeer:vector(packetBytes):endtime 1.6566101334590002
+scalar ConfiguratorD.host2.wlan[0].mac.dcf packetReceivedFromPeer:vector(packetBytes):starttime 1.1724706944410002
+scalar ConfiguratorD.host2.wlan[0].mac.dcf packetReceivedFromPeer:vector(packetBytes):endtime 1.6638825912330002
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes):count 0
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes):sum 0
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes):sumweights 0
@@ -7692,8 +7700,8 @@ scalar ConfiguratorD.host2.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vecto
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):stddev 0
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):min 88
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):max 88
-scalar ConfiguratorD.host2.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):starttime 1.1698262198330003
-scalar ConfiguratorD.host2.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):endtime 1.6566101334590002
+scalar ConfiguratorD.host2.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):starttime 1.1724706944410002
+scalar ConfiguratorD.host2.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):endtime 1.6638825912330002
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):count 4
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):sum 352
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):sumweights 4
@@ -7701,8 +7709,8 @@ scalar ConfiguratorD.host2.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vecto
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):stddev 0
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):min 88
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):max 88
-scalar ConfiguratorD.host2.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):starttime 1.1698262198330003
-scalar ConfiguratorD.host2.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):endtime 1.6566101334590002
+scalar ConfiguratorD.host2.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):starttime 1.1724706944410002
+scalar ConfiguratorD.host2.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):endtime 1.6638825912330002
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetReceivedFromPeerWithRetry:vector(packetBytes):count 0
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetReceivedFromPeerWithRetry:vector(packetBytes):sum 0
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetReceivedFromPeerWithRetry:vector(packetBytes):sumweights 0
@@ -7719,8 +7727,8 @@ scalar ConfiguratorD.host2.wlan[0].mac.dcf packetReceivedFromPeerWithoutRetry:ve
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetReceivedFromPeerWithoutRetry:vector(packetBytes):stddev 0
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetReceivedFromPeerWithoutRetry:vector(packetBytes):min 88
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetReceivedFromPeerWithoutRetry:vector(packetBytes):max 88
-scalar ConfiguratorD.host2.wlan[0].mac.dcf packetReceivedFromPeerWithoutRetry:vector(packetBytes):starttime 1.1698262198330003
-scalar ConfiguratorD.host2.wlan[0].mac.dcf packetReceivedFromPeerWithoutRetry:vector(packetBytes):endtime 1.6566101334590002
+scalar ConfiguratorD.host2.wlan[0].mac.dcf packetReceivedFromPeerWithoutRetry:vector(packetBytes):starttime 1.1724706944410002
+scalar ConfiguratorD.host2.wlan[0].mac.dcf packetReceivedFromPeerWithoutRetry:vector(packetBytes):endtime 1.6638825912330002
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetDrop:vector(packetBytes):count 804
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetDrop:vector(packetBytes):sum 53796
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetDrop:vector(packetBytes):sumweights 804
@@ -7728,7 +7736,7 @@ scalar ConfiguratorD.host2.wlan[0].mac.dcf packetDrop:vector(packetBytes):mean 6
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetDrop:vector(packetBytes):stddev 52.973707055025784
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetDrop:vector(packetBytes):min 14
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetDrop:vector(packetBytes):max 120
-scalar ConfiguratorD.host2.wlan[0].mac.dcf packetDrop:vector(packetBytes):starttime 1.6637725058290003
+scalar ConfiguratorD.host2.wlan[0].mac.dcf packetDrop:vector(packetBytes):starttime 1.6710449636030003
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetDrop:vector(packetBytes):endtime 99.84821609146502
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):count 804
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):sum 53796
@@ -7737,7 +7745,7 @@ scalar ConfiguratorD.host2.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(pac
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):stddev 52.973707055025784
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):min 14
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):max 120
-scalar ConfiguratorD.host2.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):starttime 1.6637725058290003
+scalar ConfiguratorD.host2.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):starttime 1.6710449636030003
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):endtime 99.84821609146502
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetDropQueueOverflow:vector(packetBytes):count 0
 scalar ConfiguratorD.host2.wlan[0].mac.dcf packetDropQueueOverflow:vector(packetBytes):sum 0
@@ -7765,7 +7773,7 @@ scalar ConfiguratorD.host2.wlan[0].mac.dcf frameSequenceActive:vector:stddev 0.5
 scalar ConfiguratorD.host2.wlan[0].mac.dcf frameSequenceActive:vector:min 0
 scalar ConfiguratorD.host2.wlan[0].mac.dcf frameSequenceActive:vector:max 1
 scalar ConfiguratorD.host2.wlan[0].mac.dcf frameSequenceActive:vector:starttime 0
-scalar ConfiguratorD.host2.wlan[0].mac.dcf frameSequenceActive:vector:endtime 1.6540014098560003
+scalar ConfiguratorD.host2.wlan[0].mac.dcf frameSequenceActive:vector:endtime 1.6612738676300005
 scalar ConfiguratorD.host2.wlan[0].mac.dcf datarateSelected:vector:count 2
 scalar ConfiguratorD.host2.wlan[0].mac.dcf datarateSelected:vector:sum 1.08e+08
 scalar ConfiguratorD.host2.wlan[0].mac.dcf datarateSelected:vector:sumweights 2
@@ -7773,8 +7781,8 @@ scalar ConfiguratorD.host2.wlan[0].mac.dcf datarateSelected:vector:mean 5.4e+07
 scalar ConfiguratorD.host2.wlan[0].mac.dcf datarateSelected:vector:stddev 0
 scalar ConfiguratorD.host2.wlan[0].mac.dcf datarateSelected:vector:min 5.4e+07
 scalar ConfiguratorD.host2.wlan[0].mac.dcf datarateSelected:vector:max 5.4e+07
-scalar ConfiguratorD.host2.wlan[0].mac.dcf datarateSelected:vector:starttime 1.1716674275200003
-scalar ConfiguratorD.host2.wlan[0].mac.dcf datarateSelected:vector:endtime 1.6539594098560002
+scalar ConfiguratorD.host2.wlan[0].mac.dcf datarateSelected:vector:starttime 1.1743119021280002
+scalar ConfiguratorD.host2.wlan[0].mac.dcf datarateSelected:vector:endtime 1.6612318676300004
 scalar ConfiguratorD.host2.wlan[0].mac.rx nav:vector:count 1206
 scalar ConfiguratorD.host2.wlan[0].mac.rx nav:vector:sum 0.017688
 scalar ConfiguratorD.host2.wlan[0].mac.rx nav:vector:sumweights 1206
@@ -7782,7 +7790,7 @@ scalar ConfiguratorD.host2.wlan[0].mac.rx nav:vector:mean 1.4666666666666666e-05
 scalar ConfiguratorD.host2.wlan[0].mac.rx nav:vector:stddev 2.075040368551979e-05
 scalar ConfiguratorD.host2.wlan[0].mac.rx nav:vector:min 0
 scalar ConfiguratorD.host2.wlan[0].mac.rx nav:vector:max 4.4e-05
-scalar ConfiguratorD.host2.wlan[0].mac.rx nav:vector:starttime 1.6666126755710002
+scalar ConfiguratorD.host2.wlan[0].mac.rx nav:vector:starttime 1.6738851333450002
 scalar ConfiguratorD.host2.wlan[0].mac.rx nav:vector:endtime 99.84826009146502
 scalar ConfiguratorD.host2.wlan[0].mac packetSentToUpper:vector(packetBytes):count 4
 scalar ConfiguratorD.host2.wlan[0].mac packetSentToUpper:vector(packetBytes):sum 240
@@ -7791,8 +7799,8 @@ scalar ConfiguratorD.host2.wlan[0].mac packetSentToUpper:vector(packetBytes):mea
 scalar ConfiguratorD.host2.wlan[0].mac packetSentToUpper:vector(packetBytes):stddev 0
 scalar ConfiguratorD.host2.wlan[0].mac packetSentToUpper:vector(packetBytes):min 60
 scalar ConfiguratorD.host2.wlan[0].mac packetSentToUpper:vector(packetBytes):max 60
-scalar ConfiguratorD.host2.wlan[0].mac packetSentToUpper:vector(packetBytes):starttime 1.1698262198330003
-scalar ConfiguratorD.host2.wlan[0].mac packetSentToUpper:vector(packetBytes):endtime 1.6566101334590002
+scalar ConfiguratorD.host2.wlan[0].mac packetSentToUpper:vector(packetBytes):starttime 1.1724706944410002
+scalar ConfiguratorD.host2.wlan[0].mac packetSentToUpper:vector(packetBytes):endtime 1.6638825912330002
 scalar ConfiguratorD.host2.wlan[0].mac packetSentToLower:vector(packetBytes):count 2
 scalar ConfiguratorD.host2.wlan[0].mac packetSentToLower:vector(packetBytes):sum 176
 scalar ConfiguratorD.host2.wlan[0].mac packetSentToLower:vector(packetBytes):sumweights 2
@@ -7800,8 +7808,8 @@ scalar ConfiguratorD.host2.wlan[0].mac packetSentToLower:vector(packetBytes):mea
 scalar ConfiguratorD.host2.wlan[0].mac packetSentToLower:vector(packetBytes):stddev 0
 scalar ConfiguratorD.host2.wlan[0].mac packetSentToLower:vector(packetBytes):min 88
 scalar ConfiguratorD.host2.wlan[0].mac packetSentToLower:vector(packetBytes):max 88
-scalar ConfiguratorD.host2.wlan[0].mac packetSentToLower:vector(packetBytes):starttime 1.1716674275200003
-scalar ConfiguratorD.host2.wlan[0].mac packetSentToLower:vector(packetBytes):endtime 1.6539594098560002
+scalar ConfiguratorD.host2.wlan[0].mac packetSentToLower:vector(packetBytes):starttime 1.1743119021280002
+scalar ConfiguratorD.host2.wlan[0].mac packetSentToLower:vector(packetBytes):endtime 1.6612318676300004
 scalar ConfiguratorD.host2.wlan[0].mac packetReceivedFromUpper:vector(packetBytes):count 2
 scalar ConfiguratorD.host2.wlan[0].mac packetReceivedFromUpper:vector(packetBytes):sum 120
 scalar ConfiguratorD.host2.wlan[0].mac packetReceivedFromUpper:vector(packetBytes):sumweights 2
@@ -7809,8 +7817,8 @@ scalar ConfiguratorD.host2.wlan[0].mac packetReceivedFromUpper:vector(packetByte
 scalar ConfiguratorD.host2.wlan[0].mac packetReceivedFromUpper:vector(packetBytes):stddev 0
 scalar ConfiguratorD.host2.wlan[0].mac packetReceivedFromUpper:vector(packetBytes):min 60
 scalar ConfiguratorD.host2.wlan[0].mac packetReceivedFromUpper:vector(packetBytes):max 60
-scalar ConfiguratorD.host2.wlan[0].mac packetReceivedFromUpper:vector(packetBytes):starttime 1.1716674275200003
-scalar ConfiguratorD.host2.wlan[0].mac packetReceivedFromUpper:vector(packetBytes):endtime 1.6539594098560002
+scalar ConfiguratorD.host2.wlan[0].mac packetReceivedFromUpper:vector(packetBytes):starttime 1.1743119021280002
+scalar ConfiguratorD.host2.wlan[0].mac packetReceivedFromUpper:vector(packetBytes):endtime 1.6612318676300004
 scalar ConfiguratorD.host2.wlan[0].mac packetReceivedFromLower:vector(packetBytes):count 808
 scalar ConfiguratorD.host2.wlan[0].mac packetReceivedFromLower:vector(packetBytes):sum 54148
 scalar ConfiguratorD.host2.wlan[0].mac packetReceivedFromLower:vector(packetBytes):sumweights 808
@@ -7818,7 +7826,7 @@ scalar ConfiguratorD.host2.wlan[0].mac packetReceivedFromLower:vector(packetByte
 scalar ConfiguratorD.host2.wlan[0].mac packetReceivedFromLower:vector(packetBytes):stddev 52.863010890640844
 scalar ConfiguratorD.host2.wlan[0].mac packetReceivedFromLower:vector(packetBytes):min 14
 scalar ConfiguratorD.host2.wlan[0].mac packetReceivedFromLower:vector(packetBytes):max 120
-scalar ConfiguratorD.host2.wlan[0].mac packetReceivedFromLower:vector(packetBytes):starttime 1.1698262198330003
+scalar ConfiguratorD.host2.wlan[0].mac packetReceivedFromLower:vector(packetBytes):starttime 1.1724706944410002
 scalar ConfiguratorD.host2.wlan[0].mac packetReceivedFromLower:vector(packetBytes):endtime 99.84821609146502
 scalar ConfiguratorD.host2.wlan[0].mac frameTransmissionOutcome:vector(packetBytes):count 0
 scalar ConfiguratorD.host2.wlan[0].mac frameTransmissionOutcome:vector(packetBytes):sum 0
@@ -7863,7 +7871,7 @@ scalar ConfiguratorD.host2.wlan[0].mac packetDrop:vector(packetBytes):mean 66.91
 scalar ConfiguratorD.host2.wlan[0].mac packetDrop:vector(packetBytes):stddev 52.973707055025784
 scalar ConfiguratorD.host2.wlan[0].mac packetDrop:vector(packetBytes):min 14
 scalar ConfiguratorD.host2.wlan[0].mac packetDrop:vector(packetBytes):max 120
-scalar ConfiguratorD.host2.wlan[0].mac packetDrop:vector(packetBytes):starttime 1.6637725058290003
+scalar ConfiguratorD.host2.wlan[0].mac packetDrop:vector(packetBytes):starttime 1.6710449636030003
 scalar ConfiguratorD.host2.wlan[0].mac packetDrop:vector(packetBytes):endtime 99.84821609146502
 scalar ConfiguratorD.host2.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):count 0
 scalar ConfiguratorD.host2.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):sum 0
@@ -7881,7 +7889,7 @@ scalar ConfiguratorD.host2.wlan[0].mac packetDropNotAddressedToUs:vector(packetB
 scalar ConfiguratorD.host2.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):stddev 52.973707055025784
 scalar ConfiguratorD.host2.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):min 14
 scalar ConfiguratorD.host2.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):max 120
-scalar ConfiguratorD.host2.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):starttime 1.6637725058290003
+scalar ConfiguratorD.host2.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):starttime 1.6710449636030003
 scalar ConfiguratorD.host2.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):endtime 99.84821609146502
 scalar ConfiguratorD.host2.wlan[0].mac packetDropQueueOverflow:vector(packetBytes):count 0
 scalar ConfiguratorD.host2.wlan[0].mac packetDropQueueOverflow:vector(packetBytes):sum 0
@@ -7927,7 +7935,7 @@ scalar ConfiguratorD.host2.wlan[0].radio radioMode:vector:stddev 1.2535663410560
 scalar ConfiguratorD.host2.wlan[0].radio radioMode:vector:min 0
 scalar ConfiguratorD.host2.wlan[0].radio radioMode:vector:max 3
 scalar ConfiguratorD.host2.wlan[0].radio radioMode:vector:starttime 0
-scalar ConfiguratorD.host2.wlan[0].radio radioMode:vector:endtime 1.6540014098560003
+scalar ConfiguratorD.host2.wlan[0].radio radioMode:vector:endtime 1.6612738676300005
 scalar ConfiguratorD.host2.wlan[0].radio receptionState:vector:count 1621
 scalar ConfiguratorD.host2.wlan[0].radio receptionState:vector:sum 3235
 scalar ConfiguratorD.host2.wlan[0].radio receptionState:vector:sumweights 1621
@@ -7944,8 +7952,8 @@ scalar ConfiguratorD.host2.wlan[0].radio transmissionState:vector:mean 1
 scalar ConfiguratorD.host2.wlan[0].radio transmissionState:vector:stddev 0.7559289460184544
 scalar ConfiguratorD.host2.wlan[0].radio transmissionState:vector:min 0
 scalar ConfiguratorD.host2.wlan[0].radio transmissionState:vector:max 2
-scalar ConfiguratorD.host2.wlan[0].radio transmissionState:vector:starttime 1.1716674275200003
-scalar ConfiguratorD.host2.wlan[0].radio transmissionState:vector:endtime 1.6540014098560003
+scalar ConfiguratorD.host2.wlan[0].radio transmissionState:vector:starttime 1.1743119021280002
+scalar ConfiguratorD.host2.wlan[0].radio transmissionState:vector:endtime 1.6612738676300005
 scalar ConfiguratorD.host2.wlan[0].radio radioChannel:vector:count 1
 scalar ConfiguratorD.host2.wlan[0].radio radioChannel:vector:sum 0
 scalar ConfiguratorD.host2.wlan[0].radio radioChannel:vector:sumweights 1
@@ -8052,8 +8060,8 @@ scalar ConfiguratorD.host2.udp packetSent:vector(packetBytes):mean 32
 scalar ConfiguratorD.host2.udp packetSent:vector(packetBytes):stddev 0
 scalar ConfiguratorD.host2.udp packetSent:vector(packetBytes):min 32
 scalar ConfiguratorD.host2.udp packetSent:vector(packetBytes):max 32
-scalar ConfiguratorD.host2.udp packetSent:vector(packetBytes):starttime 1.1716674275200003
-scalar ConfiguratorD.host2.udp packetSent:vector(packetBytes):endtime 1.6539594098560002
+scalar ConfiguratorD.host2.udp packetSent:vector(packetBytes):starttime 1.1743119021280002
+scalar ConfiguratorD.host2.udp packetSent:vector(packetBytes):endtime 1.6612318676300004
 scalar ConfiguratorD.host2.udp outgoingDataRate:vector:count 1000
 scalar ConfiguratorD.host2.udp outgoingDataRate:vector:sum 5120
 scalar ConfiguratorD.host2.udp outgoingDataRate:vector:sumweights 1000
@@ -8070,8 +8078,8 @@ scalar ConfiguratorD.host2.udp packetReceived:vector(packetBytes):mean 32
 scalar ConfiguratorD.host2.udp packetReceived:vector(packetBytes):stddev 0
 scalar ConfiguratorD.host2.udp packetReceived:vector(packetBytes):min 32
 scalar ConfiguratorD.host2.udp packetReceived:vector(packetBytes):max 32
-scalar ConfiguratorD.host2.udp packetReceived:vector(packetBytes):starttime 1.1698262198330003
-scalar ConfiguratorD.host2.udp packetReceived:vector(packetBytes):endtime 1.6566101334590002
+scalar ConfiguratorD.host2.udp packetReceived:vector(packetBytes):starttime 1.1724706944410002
+scalar ConfiguratorD.host2.udp packetReceived:vector(packetBytes):endtime 1.6638825912330002
 scalar ConfiguratorD.host2.udp passedUpPk:vector(count):count 5
 scalar ConfiguratorD.host2.udp passedUpPk:vector(count):sum 10
 scalar ConfiguratorD.host2.udp passedUpPk:vector(count):sumweights 5
@@ -8080,7 +8088,7 @@ scalar ConfiguratorD.host2.udp passedUpPk:vector(count):stddev 1.581138830084189
 scalar ConfiguratorD.host2.udp passedUpPk:vector(count):min 0
 scalar ConfiguratorD.host2.udp passedUpPk:vector(count):max 4
 scalar ConfiguratorD.host2.udp passedUpPk:vector(count):starttime 0
-scalar ConfiguratorD.host2.udp passedUpPk:vector(count):endtime 1.6566101334590002
+scalar ConfiguratorD.host2.udp passedUpPk:vector(count):endtime 1.6638825912330002
 scalar ConfiguratorD.host2.udp droppedPkWrongPort:vector(count):count 1
 scalar ConfiguratorD.host2.udp droppedPkWrongPort:vector(count):sum 0
 scalar ConfiguratorD.host2.udp droppedPkWrongPort:vector(count):sumweights 1
@@ -8160,7 +8168,7 @@ scalar ConfiguratorD.host3.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTi
 scalar ConfiguratorD.host3.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:vector:stddev 0.00018913669878088926
 scalar ConfiguratorD.host3.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:vector:min 0
 scalar ConfiguratorD.host3.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:vector:max 0.000714
-scalar ConfiguratorD.host3.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:vector:starttime 1.1746120581910002
+scalar ConfiguratorD.host3.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:vector:starttime 1.177256532799
 scalar ConfiguratorD.host3.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:vector:endtime 99.84788908125502
 scalar ConfiguratorD.host3.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector:count 203
 scalar ConfiguratorD.host3.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector:sum 194080
@@ -8169,7 +8177,7 @@ scalar ConfiguratorD.host3.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPa
 scalar ConfiguratorD.host3.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector:stddev 32.309095877748824
 scalar ConfiguratorD.host3.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector:min 672
 scalar ConfiguratorD.host3.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector:max 960
-scalar ConfiguratorD.host3.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector:starttime 1.1746120581910002
+scalar ConfiguratorD.host3.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector:starttime 1.177256532799
 scalar ConfiguratorD.host3.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector:endtime 99.84759508125502
 scalar ConfiguratorD.host3.wlan[0].mac.dcf.channelAccess.pendingQueue incomingDataRate:vector:count 1000
 scalar ConfiguratorD.host3.wlan[0].mac.dcf.channelAccess.pendingQueue incomingDataRate:vector:sum 1940800
@@ -8187,7 +8195,7 @@ scalar ConfiguratorD.host3.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPa
 scalar ConfiguratorD.host3.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:vector:stddev 32.309095877748824
 scalar ConfiguratorD.host3.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:vector:min 672
 scalar ConfiguratorD.host3.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:vector:max 960
-scalar ConfiguratorD.host3.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:vector:starttime 1.1746120581910002
+scalar ConfiguratorD.host3.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:vector:starttime 1.177256532799
 scalar ConfiguratorD.host3.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:vector:endtime 99.84788908125502
 scalar ConfiguratorD.host3.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingDataRate:vector:count 1000
 scalar ConfiguratorD.host3.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingDataRate:vector:sum 1940800
@@ -8241,7 +8249,7 @@ scalar ConfiguratorD.host3.wlan[0].mac.dcf.channelAccess.inProgressFrames queuei
 scalar ConfiguratorD.host3.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:vector:stddev 4.866049933755728e-06
 scalar ConfiguratorD.host3.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:vector:min 4.2e-05
 scalar ConfiguratorD.host3.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:vector:max 9.1094074e-05
-scalar ConfiguratorD.host3.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:vector:starttime 1.174654058191
+scalar ConfiguratorD.host3.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:vector:starttime 1.1772985327990002
 scalar ConfiguratorD.host3.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:vector:endtime 99.84798015405102
 scalar ConfiguratorD.host3.wlan[0].mac.dcf.channelAccess.inProgressFrames queueLength:vector:count 408
 scalar ConfiguratorD.host3.wlan[0].mac.dcf.channelAccess.inProgressFrames queueLength:vector:sum 203
@@ -8259,7 +8267,7 @@ scalar ConfiguratorD.host3.wlan[0].mac.dcf.channelAccess.contention backoffPerio
 scalar ConfiguratorD.host3.wlan[0].mac.dcf.channelAccess.contention backoffPeriodGenerated:vector:stddev 9.218113343711899
 scalar ConfiguratorD.host3.wlan[0].mac.dcf.channelAccess.contention backoffPeriodGenerated:vector:min 0
 scalar ConfiguratorD.host3.wlan[0].mac.dcf.channelAccess.contention backoffPeriodGenerated:vector:max 31
-scalar ConfiguratorD.host3.wlan[0].mac.dcf.channelAccess.contention backoffPeriodGenerated:vector:starttime 1.1746120581910002
+scalar ConfiguratorD.host3.wlan[0].mac.dcf.channelAccess.contention backoffPeriodGenerated:vector:starttime 1.177256532799
 scalar ConfiguratorD.host3.wlan[0].mac.dcf.channelAccess.contention backoffPeriodGenerated:vector:endtime 99.84759508125502
 scalar ConfiguratorD.host3.wlan[0].mac.dcf.channelAccess.contention backoffActive:vector:count 808
 scalar ConfiguratorD.host3.wlan[0].mac.dcf.channelAccess.contention backoffActive:vector:sum 403
@@ -8304,7 +8312,7 @@ scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeer:vector(packetBytes):
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeer:vector(packetBytes):stddev 52.895794156359756
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeer:vector(packetBytes):min 14
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeer:vector(packetBytes):max 120
-scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeer:vector(packetBytes):starttime 1.174654058191
+scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeer:vector(packetBytes):starttime 1.1772985327990002
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeer:vector(packetBytes):endtime 99.84793508125502
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):count 402
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):sum 26898
@@ -8313,7 +8321,7 @@ scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packet
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):stddev 53.0067227684553
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):min 14
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):max 120
-scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):starttime 1.6637720777780003
+scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):starttime 1.6710445355520003
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):endtime 99.84793508125502
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):count 2
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):sum 176
@@ -8322,8 +8330,8 @@ scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeerMulticast:vector(pack
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):stddev 0
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):min 88
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):max 88
-scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):starttime 1.174654058191
-scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):endtime 1.6566097054080002
+scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):starttime 1.1772985327990002
+scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):endtime 1.6638821631820002
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):count 2
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):sum 176
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):sumweights 2
@@ -8331,8 +8339,8 @@ scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(pack
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):stddev 0
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):min 88
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):max 88
-scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):starttime 1.174654058191
-scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):endtime 1.6566097054080002
+scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):starttime 1.1772985327990002
+scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):endtime 1.6638821631820002
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeerWithRetry:vector(packetBytes):count 0
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeerWithRetry:vector(packetBytes):sum 0
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeerWithRetry:vector(packetBytes):sumweights 0
@@ -8349,7 +8357,7 @@ scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeerWithoutRetry:vector(p
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeerWithoutRetry:vector(packetBytes):stddev 52.895794156359756
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeerWithoutRetry:vector(packetBytes):min 14
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeerWithoutRetry:vector(packetBytes):max 120
-scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeerWithoutRetry:vector(packetBytes):starttime 1.174654058191
+scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeerWithoutRetry:vector(packetBytes):starttime 1.1772985327990002
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetSentToPeerWithoutRetry:vector(packetBytes):endtime 99.84793508125502
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeer:vector(packetBytes):count 407
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeer:vector(packetBytes):sum 27338
@@ -8358,7 +8366,7 @@ scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeer:vector(packetB
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeer:vector(packetBytes):stddev 52.73064051191025
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeer:vector(packetBytes):min 14
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeer:vector(packetBytes):max 120
-scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeer:vector(packetBytes):starttime 1.1698262824190002
+scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeer:vector(packetBytes):starttime 1.1724707570270003
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeer:vector(packetBytes):endtime 99.84798015405102
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes):count 402
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes):sum 26898
@@ -8367,7 +8375,7 @@ scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes):stddev 53.0067227684553
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes):min 14
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes):max 120
-scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes):starttime 1.6637280777780004
+scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes):starttime 1.6710005355520003
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes):endtime 99.84798015405102
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):count 5
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):sum 440
@@ -8376,8 +8384,8 @@ scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vecto
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):stddev 0
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):min 88
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):max 88
-scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):starttime 1.1698262824190002
-scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):endtime 1.6592620411230004
+scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):starttime 1.1724707570270003
+scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):endtime 1.6665344988970003
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):count 5
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):sum 440
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):sumweights 5
@@ -8385,8 +8393,8 @@ scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vecto
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):stddev 0
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):min 88
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):max 88
-scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):starttime 1.1698262824190002
-scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):endtime 1.6592620411230004
+scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):starttime 1.1724707570270003
+scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):endtime 1.6665344988970003
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeerWithRetry:vector(packetBytes):count 0
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeerWithRetry:vector(packetBytes):sum 0
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeerWithRetry:vector(packetBytes):sumweights 0
@@ -8403,7 +8411,7 @@ scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeerWithoutRetry:ve
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeerWithoutRetry:vector(packetBytes):stddev 52.73064051191025
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeerWithoutRetry:vector(packetBytes):min 14
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeerWithoutRetry:vector(packetBytes):max 120
-scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeerWithoutRetry:vector(packetBytes):starttime 1.1698262824190002
+scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeerWithoutRetry:vector(packetBytes):starttime 1.1724707570270003
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetReceivedFromPeerWithoutRetry:vector(packetBytes):endtime 99.84798015405102
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetDrop:vector(packetBytes):count 402
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetDrop:vector(packetBytes):sum 26898
@@ -8412,7 +8420,7 @@ scalar ConfiguratorD.host3.wlan[0].mac.dcf packetDrop:vector(packetBytes):mean 6
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetDrop:vector(packetBytes):stddev 53.0067227684553
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetDrop:vector(packetBytes):min 14
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetDrop:vector(packetBytes):max 120
-scalar ConfiguratorD.host3.wlan[0].mac.dcf packetDrop:vector(packetBytes):starttime 1.6598589093450002
+scalar ConfiguratorD.host3.wlan[0].mac.dcf packetDrop:vector(packetBytes):starttime 1.6671313671190002
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetDrop:vector(packetBytes):endtime 99.84821615405102
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):count 402
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):sum 26898
@@ -8421,7 +8429,7 @@ scalar ConfiguratorD.host3.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(pac
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):stddev 53.0067227684553
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):min 14
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):max 120
-scalar ConfiguratorD.host3.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):starttime 1.6598589093450002
+scalar ConfiguratorD.host3.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):starttime 1.6671313671190002
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):endtime 99.84821615405102
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetDropQueueOverflow:vector(packetBytes):count 0
 scalar ConfiguratorD.host3.wlan[0].mac.dcf packetDropQueueOverflow:vector(packetBytes):sum 0
@@ -8457,7 +8465,7 @@ scalar ConfiguratorD.host3.wlan[0].mac.dcf datarateSelected:vector:mean 39074257
 scalar ConfiguratorD.host3.wlan[0].mac.dcf datarateSelected:vector:stddev 15018414.856669018
 scalar ConfiguratorD.host3.wlan[0].mac.dcf datarateSelected:vector:min 2.4e+07
 scalar ConfiguratorD.host3.wlan[0].mac.dcf datarateSelected:vector:max 5.4e+07
-scalar ConfiguratorD.host3.wlan[0].mac.dcf datarateSelected:vector:starttime 1.1746120581910002
+scalar ConfiguratorD.host3.wlan[0].mac.dcf datarateSelected:vector:starttime 1.177256532799
 scalar ConfiguratorD.host3.wlan[0].mac.dcf datarateSelected:vector:endtime 99.84788908125502
 scalar ConfiguratorD.host3.wlan[0].mac.rx nav:vector:count 1206
 scalar ConfiguratorD.host3.wlan[0].mac.rx nav:vector:sum 0.017688
@@ -8466,7 +8474,7 @@ scalar ConfiguratorD.host3.wlan[0].mac.rx nav:vector:mean 1.4666666666666666e-05
 scalar ConfiguratorD.host3.wlan[0].mac.rx nav:vector:stddev 2.075040368551979e-05
 scalar ConfiguratorD.host3.wlan[0].mac.rx nav:vector:min 0
 scalar ConfiguratorD.host3.wlan[0].mac.rx nav:vector:max 4.4e-05
-scalar ConfiguratorD.host3.wlan[0].mac.rx nav:vector:starttime 1.6666122475200005
+scalar ConfiguratorD.host3.wlan[0].mac.rx nav:vector:starttime 1.6738847052940002
 scalar ConfiguratorD.host3.wlan[0].mac.rx nav:vector:endtime 99.84826015405102
 scalar ConfiguratorD.host3.wlan[0].mac packetSentToUpper:vector(packetBytes):count 206
 scalar ConfiguratorD.host3.wlan[0].mac packetSentToUpper:vector(packetBytes):sum 18756
@@ -8475,7 +8483,7 @@ scalar ConfiguratorD.host3.wlan[0].mac packetSentToUpper:vector(packetBytes):mea
 scalar ConfiguratorD.host3.wlan[0].mac packetSentToUpper:vector(packetBytes):stddev 5.5125199244623735
 scalar ConfiguratorD.host3.wlan[0].mac packetSentToUpper:vector(packetBytes):min 56
 scalar ConfiguratorD.host3.wlan[0].mac packetSentToUpper:vector(packetBytes):max 92
-scalar ConfiguratorD.host3.wlan[0].mac packetSentToUpper:vector(packetBytes):starttime 1.1698262824190002
+scalar ConfiguratorD.host3.wlan[0].mac packetSentToUpper:vector(packetBytes):starttime 1.1724707570270003
 scalar ConfiguratorD.host3.wlan[0].mac packetSentToUpper:vector(packetBytes):endtime 99.84759508125502
 scalar ConfiguratorD.host3.wlan[0].mac packetSentToLower:vector(packetBytes):count 404
 scalar ConfiguratorD.host3.wlan[0].mac packetSentToLower:vector(packetBytes):sum 27074
@@ -8484,7 +8492,7 @@ scalar ConfiguratorD.host3.wlan[0].mac packetSentToLower:vector(packetBytes):mea
 scalar ConfiguratorD.host3.wlan[0].mac packetSentToLower:vector(packetBytes):stddev 52.895794156359756
 scalar ConfiguratorD.host3.wlan[0].mac packetSentToLower:vector(packetBytes):min 14
 scalar ConfiguratorD.host3.wlan[0].mac packetSentToLower:vector(packetBytes):max 120
-scalar ConfiguratorD.host3.wlan[0].mac packetSentToLower:vector(packetBytes):starttime 1.1746120581910002
+scalar ConfiguratorD.host3.wlan[0].mac packetSentToLower:vector(packetBytes):starttime 1.177256532799
 scalar ConfiguratorD.host3.wlan[0].mac packetSentToLower:vector(packetBytes):endtime 99.84788908125502
 scalar ConfiguratorD.host3.wlan[0].mac packetReceivedFromUpper:vector(packetBytes):count 203
 scalar ConfiguratorD.host3.wlan[0].mac packetReceivedFromUpper:vector(packetBytes):sum 18576
@@ -8493,7 +8501,7 @@ scalar ConfiguratorD.host3.wlan[0].mac packetReceivedFromUpper:vector(packetByte
 scalar ConfiguratorD.host3.wlan[0].mac packetReceivedFromUpper:vector(packetBytes):stddev 4.038636984718615
 scalar ConfiguratorD.host3.wlan[0].mac packetReceivedFromUpper:vector(packetBytes):min 56
 scalar ConfiguratorD.host3.wlan[0].mac packetReceivedFromUpper:vector(packetBytes):max 92
-scalar ConfiguratorD.host3.wlan[0].mac packetReceivedFromUpper:vector(packetBytes):starttime 1.1746120581910002
+scalar ConfiguratorD.host3.wlan[0].mac packetReceivedFromUpper:vector(packetBytes):starttime 1.177256532799
 scalar ConfiguratorD.host3.wlan[0].mac packetReceivedFromUpper:vector(packetBytes):endtime 99.84759508125502
 scalar ConfiguratorD.host3.wlan[0].mac packetReceivedFromLower:vector(packetBytes):count 809
 scalar ConfiguratorD.host3.wlan[0].mac packetReceivedFromLower:vector(packetBytes):sum 54236
@@ -8502,7 +8510,7 @@ scalar ConfiguratorD.host3.wlan[0].mac packetReceivedFromLower:vector(packetByte
 scalar ConfiguratorD.host3.wlan[0].mac packetReceivedFromLower:vector(packetBytes):stddev 52.8354400953229
 scalar ConfiguratorD.host3.wlan[0].mac packetReceivedFromLower:vector(packetBytes):min 14
 scalar ConfiguratorD.host3.wlan[0].mac packetReceivedFromLower:vector(packetBytes):max 120
-scalar ConfiguratorD.host3.wlan[0].mac packetReceivedFromLower:vector(packetBytes):starttime 1.1698262824190002
+scalar ConfiguratorD.host3.wlan[0].mac packetReceivedFromLower:vector(packetBytes):starttime 1.1724707570270003
 scalar ConfiguratorD.host3.wlan[0].mac packetReceivedFromLower:vector(packetBytes):endtime 99.84821615405102
 scalar ConfiguratorD.host3.wlan[0].mac frameTransmissionOutcome:vector(packetBytes):count 0
 scalar ConfiguratorD.host3.wlan[0].mac frameTransmissionOutcome:vector(packetBytes):sum 0
@@ -8547,7 +8555,7 @@ scalar ConfiguratorD.host3.wlan[0].mac packetDrop:vector(packetBytes):mean 66.91
 scalar ConfiguratorD.host3.wlan[0].mac packetDrop:vector(packetBytes):stddev 53.0067227684553
 scalar ConfiguratorD.host3.wlan[0].mac packetDrop:vector(packetBytes):min 14
 scalar ConfiguratorD.host3.wlan[0].mac packetDrop:vector(packetBytes):max 120
-scalar ConfiguratorD.host3.wlan[0].mac packetDrop:vector(packetBytes):starttime 1.6598589093450002
+scalar ConfiguratorD.host3.wlan[0].mac packetDrop:vector(packetBytes):starttime 1.6671313671190002
 scalar ConfiguratorD.host3.wlan[0].mac packetDrop:vector(packetBytes):endtime 99.84821615405102
 scalar ConfiguratorD.host3.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):count 0
 scalar ConfiguratorD.host3.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):sum 0
@@ -8565,7 +8573,7 @@ scalar ConfiguratorD.host3.wlan[0].mac packetDropNotAddressedToUs:vector(packetB
 scalar ConfiguratorD.host3.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):stddev 53.0067227684553
 scalar ConfiguratorD.host3.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):min 14
 scalar ConfiguratorD.host3.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):max 120
-scalar ConfiguratorD.host3.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):starttime 1.6598589093450002
+scalar ConfiguratorD.host3.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):starttime 1.6671313671190002
 scalar ConfiguratorD.host3.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):endtime 99.84821615405102
 scalar ConfiguratorD.host3.wlan[0].mac packetDropQueueOverflow:vector(packetBytes):count 0
 scalar ConfiguratorD.host3.wlan[0].mac packetDropQueueOverflow:vector(packetBytes):sum 0
@@ -8628,7 +8636,7 @@ scalar ConfiguratorD.host3.wlan[0].radio transmissionState:vector:mean 1
 scalar ConfiguratorD.host3.wlan[0].radio transmissionState:vector:stddev 0.7073256658168285
 scalar ConfiguratorD.host3.wlan[0].radio transmissionState:vector:min 0
 scalar ConfiguratorD.host3.wlan[0].radio transmissionState:vector:max 2
-scalar ConfiguratorD.host3.wlan[0].radio transmissionState:vector:starttime 1.1746120581910002
+scalar ConfiguratorD.host3.wlan[0].radio transmissionState:vector:starttime 1.177256532799
 scalar ConfiguratorD.host3.wlan[0].radio transmissionState:vector:endtime 99.84793508125502
 scalar ConfiguratorD.host3.wlan[0].radio radioChannel:vector:count 1
 scalar ConfiguratorD.host3.wlan[0].radio radioChannel:vector:sum 0
@@ -8736,8 +8744,8 @@ scalar ConfiguratorD.host3.udp packetSent:vector(packetBytes):mean 30.6666666666
 scalar ConfiguratorD.host3.udp packetSent:vector(packetBytes):stddev 2.3094010767584914
 scalar ConfiguratorD.host3.udp packetSent:vector(packetBytes):min 28
 scalar ConfiguratorD.host3.udp packetSent:vector(packetBytes):max 32
-scalar ConfiguratorD.host3.udp packetSent:vector(packetBytes):starttime 1.1746120581910002
-scalar ConfiguratorD.host3.udp packetSent:vector(packetBytes):endtime 1.6665702475200004
+scalar ConfiguratorD.host3.udp packetSent:vector(packetBytes):starttime 1.177256532799
+scalar ConfiguratorD.host3.udp packetSent:vector(packetBytes):endtime 1.6738427052940004
 scalar ConfiguratorD.host3.udp outgoingDataRate:vector:count 1000
 scalar ConfiguratorD.host3.udp outgoingDataRate:vector:sum 7360
 scalar ConfiguratorD.host3.udp outgoingDataRate:vector:sumweights 1000
@@ -8754,8 +8762,8 @@ scalar ConfiguratorD.host3.udp packetReceived:vector(packetBytes):mean 31.333333
 scalar ConfiguratorD.host3.udp packetReceived:vector(packetBytes):stddev 1.6329931618554658
 scalar ConfiguratorD.host3.udp packetReceived:vector(packetBytes):min 28
 scalar ConfiguratorD.host3.udp packetReceived:vector(packetBytes):max 32
-scalar ConfiguratorD.host3.udp packetReceived:vector(packetBytes):starttime 1.1698262824190002
-scalar ConfiguratorD.host3.udp packetReceived:vector(packetBytes):endtime 1.6637280777780004
+scalar ConfiguratorD.host3.udp packetReceived:vector(packetBytes):starttime 1.1724707570270003
+scalar ConfiguratorD.host3.udp packetReceived:vector(packetBytes):endtime 1.6710005355520003
 scalar ConfiguratorD.host3.udp passedUpPk:vector(count):count 7
 scalar ConfiguratorD.host3.udp passedUpPk:vector(count):sum 21
 scalar ConfiguratorD.host3.udp passedUpPk:vector(count):sumweights 7
@@ -8764,7 +8772,7 @@ scalar ConfiguratorD.host3.udp passedUpPk:vector(count):stddev 2.160246899469287
 scalar ConfiguratorD.host3.udp passedUpPk:vector(count):min 0
 scalar ConfiguratorD.host3.udp passedUpPk:vector(count):max 6
 scalar ConfiguratorD.host3.udp passedUpPk:vector(count):starttime 0
-scalar ConfiguratorD.host3.udp passedUpPk:vector(count):endtime 1.6637280777780004
+scalar ConfiguratorD.host3.udp passedUpPk:vector(count):endtime 1.6710005355520003
 scalar ConfiguratorD.host3.udp droppedPkWrongPort:vector(count):count 1
 scalar ConfiguratorD.host3.udp droppedPkWrongPort:vector(count):sum 0
 scalar ConfiguratorD.host3.udp droppedPkWrongPort:vector(count):sumweights 1
@@ -8997,7 +9005,7 @@ scalar ConfiguratorD.host4.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packet
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):stddev 53.0067227684553
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):min 14
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):max 120
-scalar ConfiguratorD.host4.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):starttime 1.6683199064560004
+scalar ConfiguratorD.host4.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):starttime 1.6755923642300004
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):endtime 99.84883603517002
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):count 3
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):sum 264
@@ -9007,7 +9015,7 @@ scalar ConfiguratorD.host4.wlan[0].mac.dcf packetSentToPeerMulticast:vector(pack
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):min 88
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):max 88
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):starttime 0.8498348624710002
-scalar ConfiguratorD.host4.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):endtime 1.6507227590060003
+scalar ConfiguratorD.host4.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):endtime 1.6579952167800005
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):count 3
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):sum 264
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):sumweights 3
@@ -9016,7 +9024,7 @@ scalar ConfiguratorD.host4.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(pack
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):min 88
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):max 88
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):starttime 0.8498348624710002
-scalar ConfiguratorD.host4.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):endtime 1.6507227590060003
+scalar ConfiguratorD.host4.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):endtime 1.6579952167800005
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetSentToPeerWithRetry:vector(packetBytes):count 0
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetSentToPeerWithRetry:vector(packetBytes):sum 0
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetSentToPeerWithRetry:vector(packetBytes):sumweights 0
@@ -9051,7 +9059,7 @@ scalar ConfiguratorD.host4.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes):stddev 53.0067227684553
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes):min 14
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes):max 120
-scalar ConfiguratorD.host4.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes):starttime 1.6682759064560002
+scalar ConfiguratorD.host4.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes):starttime 1.6755483642300004
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes):endtime 99.84888087707802
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):count 5
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):sum 440
@@ -9061,7 +9069,7 @@ scalar ConfiguratorD.host4.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vecto
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):min 88
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):max 88
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):starttime 0.8469526396520002
-scalar ConfiguratorD.host4.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):endtime 1.6533679814420004
+scalar ConfiguratorD.host4.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):endtime 1.6606404392160004
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):count 5
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):sum 440
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):sumweights 5
@@ -9070,7 +9078,7 @@ scalar ConfiguratorD.host4.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vecto
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):min 88
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):max 88
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):starttime 0.8469526396520002
-scalar ConfiguratorD.host4.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):endtime 1.6533679814420004
+scalar ConfiguratorD.host4.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):endtime 1.6606404392160004
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetReceivedFromPeerWithRetry:vector(packetBytes):count 0
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetReceivedFromPeerWithRetry:vector(packetBytes):sum 0
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetReceivedFromPeerWithRetry:vector(packetBytes):sumweights 0
@@ -9096,7 +9104,7 @@ scalar ConfiguratorD.host4.wlan[0].mac.dcf packetDrop:vector(packetBytes):mean 6
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetDrop:vector(packetBytes):stddev 53.131677221579494
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetDrop:vector(packetBytes):min 14
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetDrop:vector(packetBytes):max 120
-scalar ConfiguratorD.host4.wlan[0].mac.dcf packetDrop:vector(packetBytes):starttime 1.6666572014350003
+scalar ConfiguratorD.host4.wlan[0].mac.dcf packetDrop:vector(packetBytes):starttime 1.6739296592090003
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetDrop:vector(packetBytes):endtime 99.84798003517002
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):count 201
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):sum 13414
@@ -9105,7 +9113,7 @@ scalar ConfiguratorD.host4.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(pac
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):stddev 53.131677221579494
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):min 14
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):max 120
-scalar ConfiguratorD.host4.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):starttime 1.6666572014350003
+scalar ConfiguratorD.host4.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):starttime 1.6739296592090003
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):endtime 99.84798003517002
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetDropQueueOverflow:vector(packetBytes):count 0
 scalar ConfiguratorD.host4.wlan[0].mac.dcf packetDropQueueOverflow:vector(packetBytes):sum 0
@@ -9150,7 +9158,7 @@ scalar ConfiguratorD.host4.wlan[0].mac.rx nav:vector:mean 1.4666666666666665e-05
 scalar ConfiguratorD.host4.wlan[0].mac.rx nav:vector:stddev 2.0753293401093476e-05
 scalar ConfiguratorD.host4.wlan[0].mac.rx nav:vector:min 0
 scalar ConfiguratorD.host4.wlan[0].mac.rx nav:vector:max 4.4e-05
-scalar ConfiguratorD.host4.wlan[0].mac.rx nav:vector:starttime 1.6713783850680004
+scalar ConfiguratorD.host4.wlan[0].mac.rx nav:vector:starttime 1.6786508428420004
 scalar ConfiguratorD.host4.wlan[0].mac.rx nav:vector:endtime 99.84888003517003
 scalar ConfiguratorD.host4.wlan[0].mac packetSentToUpper:vector(packetBytes):count 206
 scalar ConfiguratorD.host4.wlan[0].mac packetSentToUpper:vector(packetBytes):sum 18756
@@ -9231,7 +9239,7 @@ scalar ConfiguratorD.host4.wlan[0].mac packetDrop:vector(packetBytes):mean 66.73
 scalar ConfiguratorD.host4.wlan[0].mac packetDrop:vector(packetBytes):stddev 53.131677221579494
 scalar ConfiguratorD.host4.wlan[0].mac packetDrop:vector(packetBytes):min 14
 scalar ConfiguratorD.host4.wlan[0].mac packetDrop:vector(packetBytes):max 120
-scalar ConfiguratorD.host4.wlan[0].mac packetDrop:vector(packetBytes):starttime 1.6666572014350003
+scalar ConfiguratorD.host4.wlan[0].mac packetDrop:vector(packetBytes):starttime 1.6739296592090003
 scalar ConfiguratorD.host4.wlan[0].mac packetDrop:vector(packetBytes):endtime 99.84798003517002
 scalar ConfiguratorD.host4.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):count 0
 scalar ConfiguratorD.host4.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):sum 0
@@ -9249,7 +9257,7 @@ scalar ConfiguratorD.host4.wlan[0].mac packetDropNotAddressedToUs:vector(packetB
 scalar ConfiguratorD.host4.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):stddev 53.131677221579494
 scalar ConfiguratorD.host4.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):min 14
 scalar ConfiguratorD.host4.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):max 120
-scalar ConfiguratorD.host4.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):starttime 1.6666572014350003
+scalar ConfiguratorD.host4.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):starttime 1.6739296592090003
 scalar ConfiguratorD.host4.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):endtime 99.84798003517002
 scalar ConfiguratorD.host4.wlan[0].mac packetDropQueueOverflow:vector(packetBytes):count 0
 scalar ConfiguratorD.host4.wlan[0].mac packetDropQueueOverflow:vector(packetBytes):sum 0
@@ -9421,7 +9429,7 @@ scalar ConfiguratorD.host4.udp packetSent:vector(packetBytes):stddev 2
 scalar ConfiguratorD.host4.udp packetSent:vector(packetBytes):min 28
 scalar ConfiguratorD.host4.udp packetSent:vector(packetBytes):max 32
 scalar ConfiguratorD.host4.udp packetSent:vector(packetBytes):starttime 0.8497928624710002
-scalar ConfiguratorD.host4.udp packetSent:vector(packetBytes):endtime 1.6713363850680003
+scalar ConfiguratorD.host4.udp packetSent:vector(packetBytes):endtime 1.6786088428420003
 scalar ConfiguratorD.host4.udp outgoingDataRate:vector:count 1000
 scalar ConfiguratorD.host4.udp outgoingDataRate:vector:sum 9920
 scalar ConfiguratorD.host4.udp outgoingDataRate:vector:sumweights 1000
@@ -9439,7 +9447,7 @@ scalar ConfiguratorD.host4.udp packetReceived:vector(packetBytes):stddev 1.63299
 scalar ConfiguratorD.host4.udp packetReceived:vector(packetBytes):min 28
 scalar ConfiguratorD.host4.udp packetReceived:vector(packetBytes):max 32
 scalar ConfiguratorD.host4.udp packetReceived:vector(packetBytes):starttime 0.8469526396520002
-scalar ConfiguratorD.host4.udp packetReceived:vector(packetBytes):endtime 1.6682759064560002
+scalar ConfiguratorD.host4.udp packetReceived:vector(packetBytes):endtime 1.6755483642300004
 scalar ConfiguratorD.host4.udp passedUpPk:vector(count):count 7
 scalar ConfiguratorD.host4.udp passedUpPk:vector(count):sum 21
 scalar ConfiguratorD.host4.udp passedUpPk:vector(count):sumweights 7
@@ -9448,7 +9456,7 @@ scalar ConfiguratorD.host4.udp passedUpPk:vector(count):stddev 2.160246899469287
 scalar ConfiguratorD.host4.udp passedUpPk:vector(count):min 0
 scalar ConfiguratorD.host4.udp passedUpPk:vector(count):max 6
 scalar ConfiguratorD.host4.udp passedUpPk:vector(count):starttime 0
-scalar ConfiguratorD.host4.udp passedUpPk:vector(count):endtime 1.6682759064560002
+scalar ConfiguratorD.host4.udp passedUpPk:vector(count):endtime 1.6755483642300004
 scalar ConfiguratorD.host4.udp droppedPkWrongPort:vector(count):count 1
 scalar ConfiguratorD.host4.udp droppedPkWrongPort:vector(count):sum 0
 scalar ConfiguratorD.host4.udp droppedPkWrongPort:vector(count):sumweights 1
@@ -9528,7 +9536,7 @@ scalar ConfiguratorD.host5.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTi
 scalar ConfiguratorD.host5.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:vector:stddev 0.00018547209370143257
 scalar ConfiguratorD.host5.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:vector:min 0
 scalar ConfiguratorD.host5.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:vector:max 0.000714
-scalar ConfiguratorD.host5.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:vector:starttime 1.6592194940860003
+scalar ConfiguratorD.host5.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:vector:starttime 1.6664919518600005
 scalar ConfiguratorD.host5.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:vector:endtime 99.84754853421802
 scalar ConfiguratorD.host5.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector:count 202
 scalar ConfiguratorD.host5.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector:sum 193376
@@ -9537,7 +9545,7 @@ scalar ConfiguratorD.host5.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPa
 scalar ConfiguratorD.host5.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector:stddev 27.04473632098921
 scalar ConfiguratorD.host5.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector:min 672
 scalar ConfiguratorD.host5.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector:max 960
-scalar ConfiguratorD.host5.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector:starttime 1.6592194940860003
+scalar ConfiguratorD.host5.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector:starttime 1.6664919518600005
 scalar ConfiguratorD.host5.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector:endtime 99.84711453421802
 scalar ConfiguratorD.host5.wlan[0].mac.dcf.channelAccess.pendingQueue incomingDataRate:vector:count 1000
 scalar ConfiguratorD.host5.wlan[0].mac.dcf.channelAccess.pendingQueue incomingDataRate:vector:sum 1933760
@@ -9555,7 +9563,7 @@ scalar ConfiguratorD.host5.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPa
 scalar ConfiguratorD.host5.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:vector:stddev 27.04473632098921
 scalar ConfiguratorD.host5.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:vector:min 672
 scalar ConfiguratorD.host5.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:vector:max 960
-scalar ConfiguratorD.host5.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:vector:starttime 1.6592194940860003
+scalar ConfiguratorD.host5.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:vector:starttime 1.6664919518600005
 scalar ConfiguratorD.host5.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:vector:endtime 99.84754853421802
 scalar ConfiguratorD.host5.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingDataRate:vector:count 1000
 scalar ConfiguratorD.host5.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingDataRate:vector:sum 1933760
@@ -9609,7 +9617,7 @@ scalar ConfiguratorD.host5.wlan[0].mac.dcf.channelAccess.inProgressFrames queuei
 scalar ConfiguratorD.host5.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:vector:stddev 3.457615277066118e-06
 scalar ConfiguratorD.host5.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:vector:min 4.2e-05
 scalar ConfiguratorD.host5.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:vector:max 9.1094074e-05
-scalar ConfiguratorD.host5.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:vector:starttime 1.6592614940860002
+scalar ConfiguratorD.host5.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:vector:starttime 1.6665339518600004
 scalar ConfiguratorD.host5.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:vector:endtime 99.84763962829201
 scalar ConfiguratorD.host5.wlan[0].mac.dcf.channelAccess.inProgressFrames queueLength:vector:count 406
 scalar ConfiguratorD.host5.wlan[0].mac.dcf.channelAccess.inProgressFrames queueLength:vector:sum 202
@@ -9627,7 +9635,7 @@ scalar ConfiguratorD.host5.wlan[0].mac.dcf.channelAccess.contention backoffPerio
 scalar ConfiguratorD.host5.wlan[0].mac.dcf.channelAccess.contention backoffPeriodGenerated:vector:stddev 9.082353134848118
 scalar ConfiguratorD.host5.wlan[0].mac.dcf.channelAccess.contention backoffPeriodGenerated:vector:min 0
 scalar ConfiguratorD.host5.wlan[0].mac.dcf.channelAccess.contention backoffPeriodGenerated:vector:max 31
-scalar ConfiguratorD.host5.wlan[0].mac.dcf.channelAccess.contention backoffPeriodGenerated:vector:starttime 1.6592194940860003
+scalar ConfiguratorD.host5.wlan[0].mac.dcf.channelAccess.contention backoffPeriodGenerated:vector:starttime 1.6664919518600005
 scalar ConfiguratorD.host5.wlan[0].mac.dcf.channelAccess.contention backoffPeriodGenerated:vector:endtime 99.84711453421802
 scalar ConfiguratorD.host5.wlan[0].mac.dcf.channelAccess.contention backoffActive:vector:count 806
 scalar ConfiguratorD.host5.wlan[0].mac.dcf.channelAccess.contention backoffActive:vector:sum 402
@@ -9672,7 +9680,7 @@ scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeer:vector(packetBytes):
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeer:vector(packetBytes):stddev 52.951175335128355
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeer:vector(packetBytes):min 14
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeer:vector(packetBytes):max 120
-scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeer:vector(packetBytes):starttime 1.6592614940860002
+scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeer:vector(packetBytes):starttime 1.6665339518600004
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeer:vector(packetBytes):endtime 99.84759453421802
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):count 402
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):sum 26898
@@ -9681,7 +9689,7 @@ scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packet
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):stddev 53.0067227684553
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):min 14
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):max 120
-scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):starttime 1.6598583623080003
+scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):starttime 1.6671308200820003
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):endtime 99.84759453421802
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):count 1
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):sum 88
@@ -9690,8 +9698,8 @@ scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeerMulticast:vector(pack
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):stddev nan
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):min 88
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):max 88
-scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):starttime 1.6592614940860002
-scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):endtime 1.6592614940860002
+scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):starttime 1.6665339518600004
+scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):endtime 1.6665339518600004
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):count 1
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):sum 88
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):sumweights 1
@@ -9699,8 +9707,8 @@ scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(pack
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):stddev nan
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):min 88
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):max 88
-scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):starttime 1.6592614940860002
-scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):endtime 1.6592614940860002
+scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):starttime 1.6665339518600004
+scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):endtime 1.6665339518600004
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeerWithRetry:vector(packetBytes):count 0
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeerWithRetry:vector(packetBytes):sum 0
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeerWithRetry:vector(packetBytes):sumweights 0
@@ -9717,7 +9725,7 @@ scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeerWithoutRetry:vector(p
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeerWithoutRetry:vector(packetBytes):stddev 52.951175335128355
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeerWithoutRetry:vector(packetBytes):min 14
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeerWithoutRetry:vector(packetBytes):max 120
-scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeerWithoutRetry:vector(packetBytes):starttime 1.6592614940860002
+scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeerWithoutRetry:vector(packetBytes):starttime 1.6665339518600004
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetSentToPeerWithoutRetry:vector(packetBytes):endtime 99.84759453421802
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeer:vector(packetBytes):count 404
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeer:vector(packetBytes):sum 27074
@@ -9726,7 +9734,7 @@ scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeer:vector(packetB
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeer:vector(packetBytes):stddev 52.895794156359756
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeer:vector(packetBytes):min 14
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeer:vector(packetBytes):max 120
-scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeer:vector(packetBytes):starttime 1.1746546052280002
+scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeer:vector(packetBytes):starttime 1.1772990798360001
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeer:vector(packetBytes):endtime 99.84763962829201
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes):count 402
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes):sum 26898
@@ -9735,7 +9743,7 @@ scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes):stddev 53.0067227684553
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes):min 14
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes):max 120
-scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes):starttime 1.6598143623080004
+scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes):starttime 1.6670868200820004
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes):endtime 99.84763962829201
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):count 2
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):sum 176
@@ -9744,8 +9752,8 @@ scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vecto
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):stddev 0
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):min 88
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):max 88
-scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):starttime 1.1746546052280002
-scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):endtime 1.6566102524450004
+scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):starttime 1.1772990798360001
+scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):endtime 1.6638827102190004
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):count 2
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):sum 176
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):sumweights 2
@@ -9753,8 +9761,8 @@ scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vecto
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):stddev 0
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):min 88
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):max 88
-scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):starttime 1.1746546052280002
-scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):endtime 1.6566102524450004
+scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):starttime 1.1772990798360001
+scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):endtime 1.6638827102190004
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeerWithRetry:vector(packetBytes):count 0
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeerWithRetry:vector(packetBytes):sum 0
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeerWithRetry:vector(packetBytes):sumweights 0
@@ -9771,7 +9779,7 @@ scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeerWithoutRetry:ve
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeerWithoutRetry:vector(packetBytes):stddev 52.895794156359756
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeerWithoutRetry:vector(packetBytes):min 14
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeerWithoutRetry:vector(packetBytes):max 120
-scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeerWithoutRetry:vector(packetBytes):starttime 1.1746546052280002
+scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeerWithoutRetry:vector(packetBytes):starttime 1.1772990798360001
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetReceivedFromPeerWithoutRetry:vector(packetBytes):endtime 99.84763962829201
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetDrop:vector(packetBytes):count 201
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetDrop:vector(packetBytes):sum 13484
@@ -9780,7 +9788,7 @@ scalar ConfiguratorD.host5.wlan[0].mac.dcf packetDrop:vector(packetBytes):mean 6
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetDrop:vector(packetBytes):stddev 53.013562518899576
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetDrop:vector(packetBytes):min 14
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetDrop:vector(packetBytes):max 120
-scalar ConfiguratorD.host5.wlan[0].mac.dcf packetDrop:vector(packetBytes):starttime 1.6666127945570004
+scalar ConfiguratorD.host5.wlan[0].mac.dcf packetDrop:vector(packetBytes):starttime 1.6738852523310004
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetDrop:vector(packetBytes):endtime 99.84793562829202
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):count 201
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):sum 13484
@@ -9789,7 +9797,7 @@ scalar ConfiguratorD.host5.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(pac
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):stddev 53.013562518899576
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):min 14
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):max 120
-scalar ConfiguratorD.host5.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):starttime 1.6666127945570004
+scalar ConfiguratorD.host5.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):starttime 1.6738852523310004
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):endtime 99.84793562829202
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetDropQueueOverflow:vector(packetBytes):count 0
 scalar ConfiguratorD.host5.wlan[0].mac.dcf packetDropQueueOverflow:vector(packetBytes):sum 0
@@ -9825,7 +9833,7 @@ scalar ConfiguratorD.host5.wlan[0].mac.dcf datarateSelected:vector:mean 39037220
 scalar ConfiguratorD.host5.wlan[0].mac.dcf datarateSelected:vector:stddev 15018598.891211089
 scalar ConfiguratorD.host5.wlan[0].mac.dcf datarateSelected:vector:min 2.4e+07
 scalar ConfiguratorD.host5.wlan[0].mac.dcf datarateSelected:vector:max 5.4e+07
-scalar ConfiguratorD.host5.wlan[0].mac.dcf datarateSelected:vector:starttime 1.6592194940860003
+scalar ConfiguratorD.host5.wlan[0].mac.dcf datarateSelected:vector:starttime 1.6664919518600005
 scalar ConfiguratorD.host5.wlan[0].mac.dcf datarateSelected:vector:endtime 99.84754853421802
 scalar ConfiguratorD.host5.wlan[0].mac.rx nav:vector:count 906
 scalar ConfiguratorD.host5.wlan[0].mac.rx nav:vector:sum 0.013288
@@ -9834,7 +9842,7 @@ scalar ConfiguratorD.host5.wlan[0].mac.rx nav:vector:mean 1.4666666666666666e-05
 scalar ConfiguratorD.host5.wlan[0].mac.rx nav:vector:stddev 2.075325530834105e-05
 scalar ConfiguratorD.host5.wlan[0].mac.rx nav:vector:min 0
 scalar ConfiguratorD.host5.wlan[0].mac.rx nav:vector:max 4.4e-05
-scalar ConfiguratorD.host5.wlan[0].mac.rx nav:vector:starttime 1.6637275307410002
+scalar ConfiguratorD.host5.wlan[0].mac.rx nav:vector:starttime 1.6709999885150002
 scalar ConfiguratorD.host5.wlan[0].mac.rx nav:vector:endtime 99.84797962829202
 scalar ConfiguratorD.host5.wlan[0].mac packetSentToUpper:vector(packetBytes):count 203
 scalar ConfiguratorD.host5.wlan[0].mac packetSentToUpper:vector(packetBytes):sum 18576
@@ -9843,7 +9851,7 @@ scalar ConfiguratorD.host5.wlan[0].mac packetSentToUpper:vector(packetBytes):mea
 scalar ConfiguratorD.host5.wlan[0].mac packetSentToUpper:vector(packetBytes):stddev 4.038636984718615
 scalar ConfiguratorD.host5.wlan[0].mac packetSentToUpper:vector(packetBytes):min 56
 scalar ConfiguratorD.host5.wlan[0].mac packetSentToUpper:vector(packetBytes):max 92
-scalar ConfiguratorD.host5.wlan[0].mac packetSentToUpper:vector(packetBytes):starttime 1.1746546052280002
+scalar ConfiguratorD.host5.wlan[0].mac packetSentToUpper:vector(packetBytes):starttime 1.1772990798360001
 scalar ConfiguratorD.host5.wlan[0].mac packetSentToUpper:vector(packetBytes):endtime 99.84711453421802
 scalar ConfiguratorD.host5.wlan[0].mac packetSentToLower:vector(packetBytes):count 403
 scalar ConfiguratorD.host5.wlan[0].mac packetSentToLower:vector(packetBytes):sum 26986
@@ -9852,7 +9860,7 @@ scalar ConfiguratorD.host5.wlan[0].mac packetSentToLower:vector(packetBytes):mea
 scalar ConfiguratorD.host5.wlan[0].mac packetSentToLower:vector(packetBytes):stddev 52.951175335128355
 scalar ConfiguratorD.host5.wlan[0].mac packetSentToLower:vector(packetBytes):min 14
 scalar ConfiguratorD.host5.wlan[0].mac packetSentToLower:vector(packetBytes):max 120
-scalar ConfiguratorD.host5.wlan[0].mac packetSentToLower:vector(packetBytes):starttime 1.6592194940860003
+scalar ConfiguratorD.host5.wlan[0].mac packetSentToLower:vector(packetBytes):starttime 1.6664919518600005
 scalar ConfiguratorD.host5.wlan[0].mac packetSentToLower:vector(packetBytes):endtime 99.84754853421802
 scalar ConfiguratorD.host5.wlan[0].mac packetReceivedFromUpper:vector(packetBytes):count 202
 scalar ConfiguratorD.host5.wlan[0].mac packetReceivedFromUpper:vector(packetBytes):sum 18516
@@ -9861,7 +9869,7 @@ scalar ConfiguratorD.host5.wlan[0].mac packetReceivedFromUpper:vector(packetByte
 scalar ConfiguratorD.host5.wlan[0].mac packetReceivedFromUpper:vector(packetBytes):stddev 3.3805920401236276
 scalar ConfiguratorD.host5.wlan[0].mac packetReceivedFromUpper:vector(packetBytes):min 56
 scalar ConfiguratorD.host5.wlan[0].mac packetReceivedFromUpper:vector(packetBytes):max 92
-scalar ConfiguratorD.host5.wlan[0].mac packetReceivedFromUpper:vector(packetBytes):starttime 1.6592194940860003
+scalar ConfiguratorD.host5.wlan[0].mac packetReceivedFromUpper:vector(packetBytes):starttime 1.6664919518600005
 scalar ConfiguratorD.host5.wlan[0].mac packetReceivedFromUpper:vector(packetBytes):endtime 99.84711453421802
 scalar ConfiguratorD.host5.wlan[0].mac packetReceivedFromLower:vector(packetBytes):count 605
 scalar ConfiguratorD.host5.wlan[0].mac packetReceivedFromLower:vector(packetBytes):sum 40558
@@ -9870,7 +9878,7 @@ scalar ConfiguratorD.host5.wlan[0].mac packetReceivedFromLower:vector(packetByte
 scalar ConfiguratorD.host5.wlan[0].mac packetReceivedFromLower:vector(packetBytes):stddev 52.8910558047275
 scalar ConfiguratorD.host5.wlan[0].mac packetReceivedFromLower:vector(packetBytes):min 14
 scalar ConfiguratorD.host5.wlan[0].mac packetReceivedFromLower:vector(packetBytes):max 120
-scalar ConfiguratorD.host5.wlan[0].mac packetReceivedFromLower:vector(packetBytes):starttime 1.1746546052280002
+scalar ConfiguratorD.host5.wlan[0].mac packetReceivedFromLower:vector(packetBytes):starttime 1.1772990798360001
 scalar ConfiguratorD.host5.wlan[0].mac packetReceivedFromLower:vector(packetBytes):endtime 99.84793562829202
 scalar ConfiguratorD.host5.wlan[0].mac frameTransmissionOutcome:vector(packetBytes):count 0
 scalar ConfiguratorD.host5.wlan[0].mac frameTransmissionOutcome:vector(packetBytes):sum 0
@@ -9915,7 +9923,7 @@ scalar ConfiguratorD.host5.wlan[0].mac packetDrop:vector(packetBytes):mean 67.08
 scalar ConfiguratorD.host5.wlan[0].mac packetDrop:vector(packetBytes):stddev 53.013562518899576
 scalar ConfiguratorD.host5.wlan[0].mac packetDrop:vector(packetBytes):min 14
 scalar ConfiguratorD.host5.wlan[0].mac packetDrop:vector(packetBytes):max 120
-scalar ConfiguratorD.host5.wlan[0].mac packetDrop:vector(packetBytes):starttime 1.6666127945570004
+scalar ConfiguratorD.host5.wlan[0].mac packetDrop:vector(packetBytes):starttime 1.6738852523310004
 scalar ConfiguratorD.host5.wlan[0].mac packetDrop:vector(packetBytes):endtime 99.84793562829202
 scalar ConfiguratorD.host5.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):count 0
 scalar ConfiguratorD.host5.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):sum 0
@@ -9933,7 +9941,7 @@ scalar ConfiguratorD.host5.wlan[0].mac packetDropNotAddressedToUs:vector(packetB
 scalar ConfiguratorD.host5.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):stddev 53.013562518899576
 scalar ConfiguratorD.host5.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):min 14
 scalar ConfiguratorD.host5.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):max 120
-scalar ConfiguratorD.host5.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):starttime 1.6666127945570004
+scalar ConfiguratorD.host5.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):starttime 1.6738852523310004
 scalar ConfiguratorD.host5.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):endtime 99.84793562829202
 scalar ConfiguratorD.host5.wlan[0].mac packetDropQueueOverflow:vector(packetBytes):count 0
 scalar ConfiguratorD.host5.wlan[0].mac packetDropQueueOverflow:vector(packetBytes):sum 0
@@ -9996,7 +10004,7 @@ scalar ConfiguratorD.host5.wlan[0].radio transmissionState:vector:mean 1
 scalar ConfiguratorD.host5.wlan[0].radio transmissionState:vector:stddev 0.7073262092077134
 scalar ConfiguratorD.host5.wlan[0].radio transmissionState:vector:min 0
 scalar ConfiguratorD.host5.wlan[0].radio transmissionState:vector:max 2
-scalar ConfiguratorD.host5.wlan[0].radio transmissionState:vector:starttime 1.6592194940860003
+scalar ConfiguratorD.host5.wlan[0].radio transmissionState:vector:starttime 1.6664919518600005
 scalar ConfiguratorD.host5.wlan[0].radio transmissionState:vector:endtime 99.84759453421802
 scalar ConfiguratorD.host5.wlan[0].radio radioChannel:vector:count 1
 scalar ConfiguratorD.host5.wlan[0].radio radioChannel:vector:sum 0
@@ -10104,8 +10112,8 @@ scalar ConfiguratorD.host5.udp packetSent:vector(packetBytes):mean 30
 scalar ConfiguratorD.host5.udp packetSent:vector(packetBytes):stddev 2.8284271247461903
 scalar ConfiguratorD.host5.udp packetSent:vector(packetBytes):min 28
 scalar ConfiguratorD.host5.udp packetSent:vector(packetBytes):max 32
-scalar ConfiguratorD.host5.udp packetSent:vector(packetBytes):starttime 1.6592194940860003
-scalar ConfiguratorD.host5.udp packetSent:vector(packetBytes):endtime 1.6636855307410003
+scalar ConfiguratorD.host5.udp packetSent:vector(packetBytes):starttime 1.6664919518600005
+scalar ConfiguratorD.host5.udp packetSent:vector(packetBytes):endtime 1.6709579885150003
 scalar ConfiguratorD.host5.udp outgoingDataRate:vector:count 1000
 scalar ConfiguratorD.host5.udp outgoingDataRate:vector:sum 4800
 scalar ConfiguratorD.host5.udp outgoingDataRate:vector:sumweights 1000
@@ -10122,8 +10130,8 @@ scalar ConfiguratorD.host5.udp packetReceived:vector(packetBytes):mean 30.666666
 scalar ConfiguratorD.host5.udp packetReceived:vector(packetBytes):stddev 2.3094010767584914
 scalar ConfiguratorD.host5.udp packetReceived:vector(packetBytes):min 28
 scalar ConfiguratorD.host5.udp packetReceived:vector(packetBytes):max 32
-scalar ConfiguratorD.host5.udp packetReceived:vector(packetBytes):starttime 1.1746546052280002
-scalar ConfiguratorD.host5.udp packetReceived:vector(packetBytes):endtime 1.6598143623080004
+scalar ConfiguratorD.host5.udp packetReceived:vector(packetBytes):starttime 1.1772990798360001
+scalar ConfiguratorD.host5.udp packetReceived:vector(packetBytes):endtime 1.6670868200820004
 scalar ConfiguratorD.host5.udp passedUpPk:vector(count):count 4
 scalar ConfiguratorD.host5.udp passedUpPk:vector(count):sum 6
 scalar ConfiguratorD.host5.udp passedUpPk:vector(count):sumweights 4
@@ -10132,7 +10140,7 @@ scalar ConfiguratorD.host5.udp passedUpPk:vector(count):stddev 1.290994448735805
 scalar ConfiguratorD.host5.udp passedUpPk:vector(count):min 0
 scalar ConfiguratorD.host5.udp passedUpPk:vector(count):max 3
 scalar ConfiguratorD.host5.udp passedUpPk:vector(count):starttime 0
-scalar ConfiguratorD.host5.udp passedUpPk:vector(count):endtime 1.6598143623080004
+scalar ConfiguratorD.host5.udp passedUpPk:vector(count):endtime 1.6670868200820004
 scalar ConfiguratorD.host5.udp droppedPkWrongPort:vector(count):count 1
 scalar ConfiguratorD.host5.udp droppedPkWrongPort:vector(count):sum 0
 scalar ConfiguratorD.host5.udp droppedPkWrongPort:vector(count):sumweights 1
@@ -10212,7 +10220,7 @@ scalar ConfiguratorD.host6.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTi
 scalar ConfiguratorD.host6.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:vector:stddev 0.0001841324689434902
 scalar ConfiguratorD.host6.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:vector:min 0
 scalar ConfiguratorD.host6.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:vector:max 0.000714
-scalar ConfiguratorD.host6.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:vector:starttime 1.169783746021
+scalar ConfiguratorD.host6.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:vector:starttime 1.1724282206290002
 scalar ConfiguratorD.host6.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:vector:endtime 99.84816961765301
 scalar ConfiguratorD.host6.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector:count 203
 scalar ConfiguratorD.host6.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector:sum 194080
@@ -10221,7 +10229,7 @@ scalar ConfiguratorD.host6.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPa
 scalar ConfiguratorD.host6.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector:stddev 32.309095877748824
 scalar ConfiguratorD.host6.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector:min 672
 scalar ConfiguratorD.host6.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector:max 960
-scalar ConfiguratorD.host6.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector:starttime 1.1697693925060002
+scalar ConfiguratorD.host6.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector:starttime 1.1724138671140003
 scalar ConfiguratorD.host6.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector:endtime 99.84793561765302
 scalar ConfiguratorD.host6.wlan[0].mac.dcf.channelAccess.pendingQueue incomingDataRate:vector:count 1000
 scalar ConfiguratorD.host6.wlan[0].mac.dcf.channelAccess.pendingQueue incomingDataRate:vector:sum 1940800
@@ -10239,7 +10247,7 @@ scalar ConfiguratorD.host6.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPa
 scalar ConfiguratorD.host6.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:vector:stddev 32.309095877748824
 scalar ConfiguratorD.host6.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:vector:min 672
 scalar ConfiguratorD.host6.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:vector:max 960
-scalar ConfiguratorD.host6.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:vector:starttime 1.169783746021
+scalar ConfiguratorD.host6.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:vector:starttime 1.1724282206290002
 scalar ConfiguratorD.host6.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:vector:endtime 99.84816961765301
 scalar ConfiguratorD.host6.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingDataRate:vector:count 1000
 scalar ConfiguratorD.host6.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingDataRate:vector:sum 1940800
@@ -10293,7 +10301,7 @@ scalar ConfiguratorD.host6.wlan[0].mac.dcf.channelAccess.inProgressFrames queuei
 scalar ConfiguratorD.host6.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:vector:stddev 4.8550704480187e-06
 scalar ConfiguratorD.host6.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:vector:min 4.2e-05
 scalar ConfiguratorD.host6.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:vector:max 9.1072796e-05
-scalar ConfiguratorD.host6.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:vector:starttime 1.1698257460210002
+scalar ConfiguratorD.host6.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:vector:starttime 1.1724702206290003
 scalar ConfiguratorD.host6.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:vector:endtime 99.84826045268701
 scalar ConfiguratorD.host6.wlan[0].mac.dcf.channelAccess.inProgressFrames queueLength:vector:count 408
 scalar ConfiguratorD.host6.wlan[0].mac.dcf.channelAccess.inProgressFrames queueLength:vector:sum 203
@@ -10311,7 +10319,7 @@ scalar ConfiguratorD.host6.wlan[0].mac.dcf.channelAccess.contention backoffPerio
 scalar ConfiguratorD.host6.wlan[0].mac.dcf.channelAccess.contention backoffPeriodGenerated:vector:stddev 8.909197436147114
 scalar ConfiguratorD.host6.wlan[0].mac.dcf.channelAccess.contention backoffPeriodGenerated:vector:min 0
 scalar ConfiguratorD.host6.wlan[0].mac.dcf.channelAccess.contention backoffPeriodGenerated:vector:max 31
-scalar ConfiguratorD.host6.wlan[0].mac.dcf.channelAccess.contention backoffPeriodGenerated:vector:starttime 1.1697693925060002
+scalar ConfiguratorD.host6.wlan[0].mac.dcf.channelAccess.contention backoffPeriodGenerated:vector:starttime 1.1724138671140003
 scalar ConfiguratorD.host6.wlan[0].mac.dcf.channelAccess.contention backoffPeriodGenerated:vector:endtime 99.84793561765302
 scalar ConfiguratorD.host6.wlan[0].mac.dcf.channelAccess.contention backoffActive:vector:count 808
 scalar ConfiguratorD.host6.wlan[0].mac.dcf.channelAccess.contention backoffActive:vector:sum 403
@@ -10356,7 +10364,7 @@ scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeer:vector(packetBytes):
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeer:vector(packetBytes):stddev 52.895794156359756
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeer:vector(packetBytes):min 14
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeer:vector(packetBytes):max 120
-scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeer:vector(packetBytes):starttime 1.1698257460210002
+scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeer:vector(packetBytes):starttime 1.1724702206290003
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeer:vector(packetBytes):endtime 99.84821561765301
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):count 402
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):sum 26898
@@ -10365,7 +10373,7 @@ scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packet
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):stddev 53.0067227684553
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):min 14
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):max 120
-scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):starttime 1.6666567839180002
+scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):starttime 1.6739292416920004
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):endtime 99.84821561765301
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):count 2
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):sum 176
@@ -10374,8 +10382,8 @@ scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeerMulticast:vector(pack
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):stddev 0
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):min 88
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):max 88
-scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):starttime 1.1698257460210002
-scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):endtime 1.6533675639250003
+scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):starttime 1.1724702206290003
+scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):endtime 1.6606400216990003
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):count 2
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):sum 176
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):sumweights 2
@@ -10383,8 +10391,8 @@ scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(pack
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):stddev 0
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):min 88
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):max 88
-scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):starttime 1.1698257460210002
-scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):endtime 1.6533675639250003
+scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):starttime 1.1724702206290003
+scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes):endtime 1.6606400216990003
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeerWithRetry:vector(packetBytes):count 0
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeerWithRetry:vector(packetBytes):sum 0
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeerWithRetry:vector(packetBytes):sumweights 0
@@ -10401,7 +10409,7 @@ scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeerWithoutRetry:vector(p
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeerWithoutRetry:vector(packetBytes):stddev 52.895794156359756
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeerWithoutRetry:vector(packetBytes):min 14
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeerWithoutRetry:vector(packetBytes):max 120
-scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeerWithoutRetry:vector(packetBytes):starttime 1.1698257460210002
+scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeerWithoutRetry:vector(packetBytes):starttime 1.1724702206290003
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetSentToPeerWithoutRetry:vector(packetBytes):endtime 99.84821561765301
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetReceivedFromPeer:vector(packetBytes):count 409
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetReceivedFromPeer:vector(packetBytes):sum 27514
@@ -10419,7 +10427,7 @@ scalar ConfiguratorD.host6.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes):stddev 53.0067227684553
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes):min 14
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes):max 120
-scalar ConfiguratorD.host6.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes):starttime 1.6666127839180003
+scalar ConfiguratorD.host6.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes):starttime 1.6738852416920003
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes):endtime 99.84826045268701
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):count 7
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):sum 616
@@ -10429,7 +10437,7 @@ scalar ConfiguratorD.host6.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vecto
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):min 88
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):max 88
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):starttime 0.8498352799880001
-scalar ConfiguratorD.host6.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):endtime 1.6566102418060002
+scalar ConfiguratorD.host6.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):endtime 1.6638826995800005
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):count 7
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):sum 616
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):sumweights 7
@@ -10438,7 +10446,7 @@ scalar ConfiguratorD.host6.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vecto
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):min 88
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):max 88
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):starttime 0.8498352799880001
-scalar ConfiguratorD.host6.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):endtime 1.6566102418060002
+scalar ConfiguratorD.host6.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):endtime 1.6638826995800005
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetReceivedFromPeerWithRetry:vector(packetBytes):count 0
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetReceivedFromPeerWithRetry:vector(packetBytes):sum 0
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetReceivedFromPeerWithRetry:vector(packetBytes):sumweights 0
@@ -10464,7 +10472,7 @@ scalar ConfiguratorD.host6.wlan[0].mac.dcf packetDrop:vector(packetBytes):mean 6
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetDrop:vector(packetBytes):stddev 53.0067227684553
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetDrop:vector(packetBytes):min 14
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetDrop:vector(packetBytes):max 120
-scalar ConfiguratorD.host6.wlan[0].mac.dcf packetDrop:vector(packetBytes):starttime 1.6637726141760003
+scalar ConfiguratorD.host6.wlan[0].mac.dcf packetDrop:vector(packetBytes):starttime 1.6710450719500005
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetDrop:vector(packetBytes):endtime 99.84883645268702
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):count 402
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):sum 26898
@@ -10473,7 +10481,7 @@ scalar ConfiguratorD.host6.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(pac
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):stddev 53.0067227684553
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):min 14
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):max 120
-scalar ConfiguratorD.host6.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):starttime 1.6637726141760003
+scalar ConfiguratorD.host6.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):starttime 1.6710450719500005
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):endtime 99.84883645268702
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetDropQueueOverflow:vector(packetBytes):count 0
 scalar ConfiguratorD.host6.wlan[0].mac.dcf packetDropQueueOverflow:vector(packetBytes):sum 0
@@ -10509,7 +10517,7 @@ scalar ConfiguratorD.host6.wlan[0].mac.dcf datarateSelected:vector:mean 39074257
 scalar ConfiguratorD.host6.wlan[0].mac.dcf datarateSelected:vector:stddev 15018414.856669018
 scalar ConfiguratorD.host6.wlan[0].mac.dcf datarateSelected:vector:min 2.4e+07
 scalar ConfiguratorD.host6.wlan[0].mac.dcf datarateSelected:vector:max 5.4e+07
-scalar ConfiguratorD.host6.wlan[0].mac.dcf datarateSelected:vector:starttime 1.169783746021
+scalar ConfiguratorD.host6.wlan[0].mac.dcf datarateSelected:vector:starttime 1.1724282206290002
 scalar ConfiguratorD.host6.wlan[0].mac.dcf datarateSelected:vector:endtime 99.84816961765301
 scalar ConfiguratorD.host6.wlan[0].mac.rx nav:vector:count 1206
 scalar ConfiguratorD.host6.wlan[0].mac.rx nav:vector:sum 0.017688
@@ -10518,7 +10526,7 @@ scalar ConfiguratorD.host6.wlan[0].mac.rx nav:vector:mean 1.4666666666666666e-05
 scalar ConfiguratorD.host6.wlan[0].mac.rx nav:vector:stddev 2.075040368551979e-05
 scalar ConfiguratorD.host6.wlan[0].mac.rx nav:vector:min 0
 scalar ConfiguratorD.host6.wlan[0].mac.rx nav:vector:max 4.4e-05
-scalar ConfiguratorD.host6.wlan[0].mac.rx nav:vector:starttime 1.6682754889390004
+scalar ConfiguratorD.host6.wlan[0].mac.rx nav:vector:starttime 1.6755479467130003
 scalar ConfiguratorD.host6.wlan[0].mac.rx nav:vector:endtime 99.84888045268701
 scalar ConfiguratorD.host6.wlan[0].mac packetSentToUpper:vector(packetBytes):count 208
 scalar ConfiguratorD.host6.wlan[0].mac packetSentToUpper:vector(packetBytes):sum 18876
@@ -10536,7 +10544,7 @@ scalar ConfiguratorD.host6.wlan[0].mac packetSentToLower:vector(packetBytes):mea
 scalar ConfiguratorD.host6.wlan[0].mac packetSentToLower:vector(packetBytes):stddev 52.895794156359756
 scalar ConfiguratorD.host6.wlan[0].mac packetSentToLower:vector(packetBytes):min 14
 scalar ConfiguratorD.host6.wlan[0].mac packetSentToLower:vector(packetBytes):max 120
-scalar ConfiguratorD.host6.wlan[0].mac packetSentToLower:vector(packetBytes):starttime 1.169783746021
+scalar ConfiguratorD.host6.wlan[0].mac packetSentToLower:vector(packetBytes):starttime 1.1724282206290002
 scalar ConfiguratorD.host6.wlan[0].mac packetSentToLower:vector(packetBytes):endtime 99.84816961765301
 scalar ConfiguratorD.host6.wlan[0].mac packetReceivedFromUpper:vector(packetBytes):count 203
 scalar ConfiguratorD.host6.wlan[0].mac packetReceivedFromUpper:vector(packetBytes):sum 18576
@@ -10545,7 +10553,7 @@ scalar ConfiguratorD.host6.wlan[0].mac packetReceivedFromUpper:vector(packetByte
 scalar ConfiguratorD.host6.wlan[0].mac packetReceivedFromUpper:vector(packetBytes):stddev 4.038636984718615
 scalar ConfiguratorD.host6.wlan[0].mac packetReceivedFromUpper:vector(packetBytes):min 56
 scalar ConfiguratorD.host6.wlan[0].mac packetReceivedFromUpper:vector(packetBytes):max 92
-scalar ConfiguratorD.host6.wlan[0].mac packetReceivedFromUpper:vector(packetBytes):starttime 1.1697693925060002
+scalar ConfiguratorD.host6.wlan[0].mac packetReceivedFromUpper:vector(packetBytes):starttime 1.1724138671140003
 scalar ConfiguratorD.host6.wlan[0].mac packetReceivedFromUpper:vector(packetBytes):endtime 99.84793561765302
 scalar ConfiguratorD.host6.wlan[0].mac packetReceivedFromLower:vector(packetBytes):count 811
 scalar ConfiguratorD.host6.wlan[0].mac packetReceivedFromLower:vector(packetBytes):sum 54412
@@ -10599,7 +10607,7 @@ scalar ConfiguratorD.host6.wlan[0].mac packetDrop:vector(packetBytes):mean 66.91
 scalar ConfiguratorD.host6.wlan[0].mac packetDrop:vector(packetBytes):stddev 53.0067227684553
 scalar ConfiguratorD.host6.wlan[0].mac packetDrop:vector(packetBytes):min 14
 scalar ConfiguratorD.host6.wlan[0].mac packetDrop:vector(packetBytes):max 120
-scalar ConfiguratorD.host6.wlan[0].mac packetDrop:vector(packetBytes):starttime 1.6637726141760003
+scalar ConfiguratorD.host6.wlan[0].mac packetDrop:vector(packetBytes):starttime 1.6710450719500005
 scalar ConfiguratorD.host6.wlan[0].mac packetDrop:vector(packetBytes):endtime 99.84883645268702
 scalar ConfiguratorD.host6.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):count 0
 scalar ConfiguratorD.host6.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):sum 0
@@ -10617,7 +10625,7 @@ scalar ConfiguratorD.host6.wlan[0].mac packetDropNotAddressedToUs:vector(packetB
 scalar ConfiguratorD.host6.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):stddev 53.0067227684553
 scalar ConfiguratorD.host6.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):min 14
 scalar ConfiguratorD.host6.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):max 120
-scalar ConfiguratorD.host6.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):starttime 1.6637726141760003
+scalar ConfiguratorD.host6.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):starttime 1.6710450719500005
 scalar ConfiguratorD.host6.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):endtime 99.84883645268702
 scalar ConfiguratorD.host6.wlan[0].mac packetDropQueueOverflow:vector(packetBytes):count 0
 scalar ConfiguratorD.host6.wlan[0].mac packetDropQueueOverflow:vector(packetBytes):sum 0
@@ -10680,7 +10688,7 @@ scalar ConfiguratorD.host6.wlan[0].radio transmissionState:vector:mean 1
 scalar ConfiguratorD.host6.wlan[0].radio transmissionState:vector:stddev 0.7073256658168285
 scalar ConfiguratorD.host6.wlan[0].radio transmissionState:vector:min 0
 scalar ConfiguratorD.host6.wlan[0].radio transmissionState:vector:max 2
-scalar ConfiguratorD.host6.wlan[0].radio transmissionState:vector:starttime 1.169783746021
+scalar ConfiguratorD.host6.wlan[0].radio transmissionState:vector:starttime 1.1724282206290002
 scalar ConfiguratorD.host6.wlan[0].radio transmissionState:vector:endtime 99.84821561765301
 scalar ConfiguratorD.host6.wlan[0].radio radioChannel:vector:count 1
 scalar ConfiguratorD.host6.wlan[0].radio radioChannel:vector:sum 0
@@ -10788,8 +10796,8 @@ scalar ConfiguratorD.host6.udp packetSent:vector(packetBytes):mean 30.6666666666
 scalar ConfiguratorD.host6.udp packetSent:vector(packetBytes):stddev 2.3094010767584914
 scalar ConfiguratorD.host6.udp packetSent:vector(packetBytes):min 28
 scalar ConfiguratorD.host6.udp packetSent:vector(packetBytes):max 32
-scalar ConfiguratorD.host6.udp packetSent:vector(packetBytes):starttime 1.1697693925060002
-scalar ConfiguratorD.host6.udp packetSent:vector(packetBytes):endtime 1.6682334889390003
+scalar ConfiguratorD.host6.udp packetSent:vector(packetBytes):starttime 1.1724138671140003
+scalar ConfiguratorD.host6.udp packetSent:vector(packetBytes):endtime 1.6755059467130002
 scalar ConfiguratorD.host6.udp outgoingDataRate:vector:count 1000
 scalar ConfiguratorD.host6.udp outgoingDataRate:vector:sum 7360
 scalar ConfiguratorD.host6.udp outgoingDataRate:vector:sumweights 1000
@@ -10807,7 +10815,7 @@ scalar ConfiguratorD.host6.udp packetReceived:vector(packetBytes):stddev 1.41421
 scalar ConfiguratorD.host6.udp packetReceived:vector(packetBytes):min 28
 scalar ConfiguratorD.host6.udp packetReceived:vector(packetBytes):max 32
 scalar ConfiguratorD.host6.udp packetReceived:vector(packetBytes):starttime 0.8498352799880001
-scalar ConfiguratorD.host6.udp packetReceived:vector(packetBytes):endtime 1.6666127839180003
+scalar ConfiguratorD.host6.udp packetReceived:vector(packetBytes):endtime 1.6738852416920003
 scalar ConfiguratorD.host6.udp passedUpPk:vector(count):count 9
 scalar ConfiguratorD.host6.udp passedUpPk:vector(count):sum 36
 scalar ConfiguratorD.host6.udp passedUpPk:vector(count):sumweights 9
@@ -10816,7 +10824,7 @@ scalar ConfiguratorD.host6.udp passedUpPk:vector(count):stddev 2.738612787525830
 scalar ConfiguratorD.host6.udp passedUpPk:vector(count):min 0
 scalar ConfiguratorD.host6.udp passedUpPk:vector(count):max 8
 scalar ConfiguratorD.host6.udp passedUpPk:vector(count):starttime 0
-scalar ConfiguratorD.host6.udp passedUpPk:vector(count):endtime 1.6666127839180003
+scalar ConfiguratorD.host6.udp passedUpPk:vector(count):endtime 1.6738852416920003
 scalar ConfiguratorD.host6.udp droppedPkWrongPort:vector(count):count 1
 scalar ConfiguratorD.host6.udp droppedPkWrongPort:vector(count):sum 0
 scalar ConfiguratorD.host6.udp droppedPkWrongPort:vector(count):sumweights 1
@@ -10896,7 +10904,7 @@ scalar ConfiguratorD.host7.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTi
 scalar ConfiguratorD.host7.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:vector:stddev 0.00018803340760683356
 scalar ConfiguratorD.host7.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:vector:min 9.4e-05
 scalar ConfiguratorD.host7.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:vector:max 0.000714
-scalar ConfiguratorD.host7.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:vector:starttime 1.6597719281970003
+scalar ConfiguratorD.host7.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:vector:starttime 1.6670443859710002
 scalar ConfiguratorD.host7.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:vector:endtime 99.84706810010702
 scalar ConfiguratorD.host7.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector:count 101
 scalar ConfiguratorD.host7.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector:sum 96672
@@ -10905,7 +10913,7 @@ scalar ConfiguratorD.host7.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPa
 scalar ConfiguratorD.host7.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector:stddev 28.65707107804725
 scalar ConfiguratorD.host7.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector:min 672
 scalar ConfiguratorD.host7.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector:max 960
-scalar ConfiguratorD.host7.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector:starttime 1.6592619281970002
+scalar ConfiguratorD.host7.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector:starttime 1.6665343859710002
 scalar ConfiguratorD.host7.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector:endtime 99.84647410010702
 scalar ConfiguratorD.host7.wlan[0].mac.dcf.channelAccess.pendingQueue incomingDataRate:vector:count 1000
 scalar ConfiguratorD.host7.wlan[0].mac.dcf.channelAccess.pendingQueue incomingDataRate:vector:sum 966720
@@ -10923,7 +10931,7 @@ scalar ConfiguratorD.host7.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPa
 scalar ConfiguratorD.host7.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:vector:stddev 28.65707107804725
 scalar ConfiguratorD.host7.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:vector:min 672
 scalar ConfiguratorD.host7.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:vector:max 960
-scalar ConfiguratorD.host7.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:vector:starttime 1.6597719281970003
+scalar ConfiguratorD.host7.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:vector:starttime 1.6670443859710002
 scalar ConfiguratorD.host7.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:vector:endtime 99.84706810010702
 scalar ConfiguratorD.host7.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingDataRate:vector:count 1000
 scalar ConfiguratorD.host7.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingDataRate:vector:sum 966720
@@ -10977,7 +10985,7 @@ scalar ConfiguratorD.host7.wlan[0].mac.dcf.channelAccess.inProgressFrames queuei
 scalar ConfiguratorD.host7.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:vector:stddev 3.980148760835733e-07
 scalar ConfiguratorD.host7.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:vector:min 8.6868222e-05
 scalar ConfiguratorD.host7.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:vector:max 9.086822199999999e-05
-scalar ConfiguratorD.host7.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:vector:starttime 1.6598587964190004
+scalar ConfiguratorD.host7.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:vector:starttime 1.6671312541930003
 scalar ConfiguratorD.host7.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:vector:endtime 99.84715896832901
 scalar ConfiguratorD.host7.wlan[0].mac.dcf.channelAccess.inProgressFrames queueLength:vector:count 204
 scalar ConfiguratorD.host7.wlan[0].mac.dcf.channelAccess.inProgressFrames queueLength:vector:sum 101
@@ -10995,7 +11003,7 @@ scalar ConfiguratorD.host7.wlan[0].mac.dcf.channelAccess.contention backoffPerio
 scalar ConfiguratorD.host7.wlan[0].mac.dcf.channelAccess.contention backoffPeriodGenerated:vector:stddev 9.41734233388929
 scalar ConfiguratorD.host7.wlan[0].mac.dcf.channelAccess.contention backoffPeriodGenerated:vector:min 0
 scalar ConfiguratorD.host7.wlan[0].mac.dcf.channelAccess.contention backoffPeriodGenerated:vector:max 31
-scalar ConfiguratorD.host7.wlan[0].mac.dcf.channelAccess.contention backoffPeriodGenerated:vector:starttime 1.6592619281970002
+scalar ConfiguratorD.host7.wlan[0].mac.dcf.channelAccess.contention backoffPeriodGenerated:vector:starttime 1.6665343859710002
 scalar ConfiguratorD.host7.wlan[0].mac.dcf.channelAccess.contention backoffPeriodGenerated:vector:endtime 99.84647410010702
 scalar ConfiguratorD.host7.wlan[0].mac.dcf.channelAccess.contention backoffActive:vector:count 404
 scalar ConfiguratorD.host7.wlan[0].mac.dcf.channelAccess.contention backoffActive:vector:sum 201
@@ -11040,7 +11048,7 @@ scalar ConfiguratorD.host7.wlan[0].mac.dcf packetSentToPeer:vector(packetBytes):
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetSentToPeer:vector(packetBytes):stddev 53.013562518899576
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetSentToPeer:vector(packetBytes):min 14
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetSentToPeer:vector(packetBytes):max 120
-scalar ConfiguratorD.host7.wlan[0].mac.dcf packetSentToPeer:vector(packetBytes):starttime 1.6598139281970004
+scalar ConfiguratorD.host7.wlan[0].mac.dcf packetSentToPeer:vector(packetBytes):starttime 1.6670863859710003
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetSentToPeer:vector(packetBytes):endtime 99.84711410010702
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):count 201
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):sum 13484
@@ -11049,7 +11057,7 @@ scalar ConfiguratorD.host7.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packet
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):stddev 53.013562518899576
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):min 14
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):max 120
-scalar ConfiguratorD.host7.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):starttime 1.6598139281970004
+scalar ConfiguratorD.host7.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):starttime 1.6670863859710003
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes):endtime 99.84711410010702
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):count 0
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes):sum 0
@@ -11085,7 +11093,7 @@ scalar ConfiguratorD.host7.wlan[0].mac.dcf packetSentToPeerWithoutRetry:vector(p
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetSentToPeerWithoutRetry:vector(packetBytes):stddev 53.013562518899576
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetSentToPeerWithoutRetry:vector(packetBytes):min 14
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetSentToPeerWithoutRetry:vector(packetBytes):max 120
-scalar ConfiguratorD.host7.wlan[0].mac.dcf packetSentToPeerWithoutRetry:vector(packetBytes):starttime 1.6598139281970004
+scalar ConfiguratorD.host7.wlan[0].mac.dcf packetSentToPeerWithoutRetry:vector(packetBytes):starttime 1.6670863859710003
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetSentToPeerWithoutRetry:vector(packetBytes):endtime 99.84711410010702
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeer:vector(packetBytes):count 202
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeer:vector(packetBytes):sum 13502
@@ -11094,7 +11102,7 @@ scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeer:vector(packetB
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeer:vector(packetBytes):stddev 53.02045651838784
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeer:vector(packetBytes):min 14
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeer:vector(packetBytes):max 120
-scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeer:vector(packetBytes):starttime 1.6592619281970002
+scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeer:vector(packetBytes):starttime 1.6665343859710002
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeer:vector(packetBytes):endtime 99.84715896832901
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes):count 201
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes):sum 13414
@@ -11103,7 +11111,7 @@ scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes):stddev 53.131677221579494
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes):min 14
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes):max 120
-scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes):starttime 1.6598587964190004
+scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes):starttime 1.6671312541930003
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes):endtime 99.84715896832901
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):count 1
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):sum 88
@@ -11112,8 +11120,8 @@ scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vecto
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):stddev nan
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):min 88
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):max 88
-scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):starttime 1.6592619281970002
-scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):endtime 1.6592619281970002
+scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):starttime 1.6665343859710002
+scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes):endtime 1.6665343859710002
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):count 1
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):sum 88
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):sumweights 1
@@ -11121,8 +11129,8 @@ scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vecto
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):stddev nan
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):min 88
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):max 88
-scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):starttime 1.6592619281970002
-scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):endtime 1.6592619281970002
+scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):starttime 1.6665343859710002
+scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes):endtime 1.6665343859710002
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeerWithRetry:vector(packetBytes):count 0
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeerWithRetry:vector(packetBytes):sum 0
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeerWithRetry:vector(packetBytes):sumweights 0
@@ -11139,7 +11147,7 @@ scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeerWithoutRetry:ve
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeerWithoutRetry:vector(packetBytes):stddev 53.02045651838784
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeerWithoutRetry:vector(packetBytes):min 14
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeerWithoutRetry:vector(packetBytes):max 120
-scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeerWithoutRetry:vector(packetBytes):starttime 1.6592619281970002
+scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeerWithoutRetry:vector(packetBytes):starttime 1.6665343859710002
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetReceivedFromPeerWithoutRetry:vector(packetBytes):endtime 99.84715896832901
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetDrop:vector(packetBytes):count 201
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetDrop:vector(packetBytes):sum 13484
@@ -11148,7 +11156,7 @@ scalar ConfiguratorD.host7.wlan[0].mac.dcf packetDrop:vector(packetBytes):mean 6
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetDrop:vector(packetBytes):stddev 53.013562518899576
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetDrop:vector(packetBytes):min 14
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetDrop:vector(packetBytes):max 120
-scalar ConfiguratorD.host7.wlan[0].mac.dcf packetDrop:vector(packetBytes):starttime 1.6637279648520003
+scalar ConfiguratorD.host7.wlan[0].mac.dcf packetDrop:vector(packetBytes):starttime 1.6710004226260002
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetDrop:vector(packetBytes):endtime 99.84759496832902
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):count 201
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):sum 13484
@@ -11157,7 +11165,7 @@ scalar ConfiguratorD.host7.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(pac
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):stddev 53.013562518899576
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):min 14
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):max 120
-scalar ConfiguratorD.host7.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):starttime 1.6637279648520003
+scalar ConfiguratorD.host7.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):starttime 1.6710004226260002
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes):endtime 99.84759496832902
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetDropQueueOverflow:vector(packetBytes):count 0
 scalar ConfiguratorD.host7.wlan[0].mac.dcf packetDropQueueOverflow:vector(packetBytes):sum 0
@@ -11193,7 +11201,7 @@ scalar ConfiguratorD.host7.wlan[0].mac.dcf datarateSelected:vector:mean 39074626
 scalar ConfiguratorD.host7.wlan[0].mac.dcf datarateSelected:vector:stddev 15037267.138182875
 scalar ConfiguratorD.host7.wlan[0].mac.dcf datarateSelected:vector:min 2.4e+07
 scalar ConfiguratorD.host7.wlan[0].mac.dcf datarateSelected:vector:max 5.4e+07
-scalar ConfiguratorD.host7.wlan[0].mac.dcf datarateSelected:vector:starttime 1.6597719281970003
+scalar ConfiguratorD.host7.wlan[0].mac.dcf datarateSelected:vector:starttime 1.6670443859710002
 scalar ConfiguratorD.host7.wlan[0].mac.dcf datarateSelected:vector:endtime 99.84706810010702
 scalar ConfiguratorD.host7.wlan[0].mac.rx nav:vector:count 606
 scalar ConfiguratorD.host7.wlan[0].mac.rx nav:vector:sum 0.008888
@@ -11202,7 +11210,7 @@ scalar ConfiguratorD.host7.wlan[0].mac.rx nav:vector:mean 1.4666666666666666e-05
 scalar ConfiguratorD.host7.wlan[0].mac.rx nav:vector:stddev 2.07589338197638e-05
 scalar ConfiguratorD.host7.wlan[0].mac.rx nav:vector:min 0
 scalar ConfiguratorD.host7.wlan[0].mac.rx nav:vector:max 4.4e-05
-scalar ConfiguratorD.host7.wlan[0].mac.rx nav:vector:starttime 1.6598139281970004
+scalar ConfiguratorD.host7.wlan[0].mac.rx nav:vector:starttime 1.6670863859710003
 scalar ConfiguratorD.host7.wlan[0].mac.rx nav:vector:endtime 99.84763896832902
 scalar ConfiguratorD.host7.wlan[0].mac packetSentToUpper:vector(packetBytes):count 101
 scalar ConfiguratorD.host7.wlan[0].mac packetSentToUpper:vector(packetBytes):sum 9260
@@ -11211,7 +11219,7 @@ scalar ConfiguratorD.host7.wlan[0].mac packetSentToUpper:vector(packetBytes):mea
 scalar ConfiguratorD.host7.wlan[0].mac packetSentToUpper:vector(packetBytes):stddev 3.1841190086719693
 scalar ConfiguratorD.host7.wlan[0].mac packetSentToUpper:vector(packetBytes):min 60
 scalar ConfiguratorD.host7.wlan[0].mac packetSentToUpper:vector(packetBytes):max 92
-scalar ConfiguratorD.host7.wlan[0].mac packetSentToUpper:vector(packetBytes):starttime 1.6592619281970002
+scalar ConfiguratorD.host7.wlan[0].mac packetSentToUpper:vector(packetBytes):starttime 1.6665343859710002
 scalar ConfiguratorD.host7.wlan[0].mac packetSentToUpper:vector(packetBytes):endtime 99.84647410010702
 scalar ConfiguratorD.host7.wlan[0].mac packetSentToLower:vector(packetBytes):count 201
 scalar ConfiguratorD.host7.wlan[0].mac packetSentToLower:vector(packetBytes):sum 13484
@@ -11220,7 +11228,7 @@ scalar ConfiguratorD.host7.wlan[0].mac packetSentToLower:vector(packetBytes):mea
 scalar ConfiguratorD.host7.wlan[0].mac packetSentToLower:vector(packetBytes):stddev 53.013562518899576
 scalar ConfiguratorD.host7.wlan[0].mac packetSentToLower:vector(packetBytes):min 14
 scalar ConfiguratorD.host7.wlan[0].mac packetSentToLower:vector(packetBytes):max 120
-scalar ConfiguratorD.host7.wlan[0].mac packetSentToLower:vector(packetBytes):starttime 1.6597719281970003
+scalar ConfiguratorD.host7.wlan[0].mac packetSentToLower:vector(packetBytes):starttime 1.6670443859710002
 scalar ConfiguratorD.host7.wlan[0].mac packetSentToLower:vector(packetBytes):endtime 99.84706810010702
 scalar ConfiguratorD.host7.wlan[0].mac packetReceivedFromUpper:vector(packetBytes):count 101
 scalar ConfiguratorD.host7.wlan[0].mac packetReceivedFromUpper:vector(packetBytes):sum 9256
@@ -11229,7 +11237,7 @@ scalar ConfiguratorD.host7.wlan[0].mac packetReceivedFromUpper:vector(packetByte
 scalar ConfiguratorD.host7.wlan[0].mac packetReceivedFromUpper:vector(packetBytes):stddev 3.582133884755919
 scalar ConfiguratorD.host7.wlan[0].mac packetReceivedFromUpper:vector(packetBytes):min 56
 scalar ConfiguratorD.host7.wlan[0].mac packetReceivedFromUpper:vector(packetBytes):max 92
-scalar ConfiguratorD.host7.wlan[0].mac packetReceivedFromUpper:vector(packetBytes):starttime 1.6592619281970002
+scalar ConfiguratorD.host7.wlan[0].mac packetReceivedFromUpper:vector(packetBytes):starttime 1.6665343859710002
 scalar ConfiguratorD.host7.wlan[0].mac packetReceivedFromUpper:vector(packetBytes):endtime 99.84647410010702
 scalar ConfiguratorD.host7.wlan[0].mac packetReceivedFromLower:vector(packetBytes):count 403
 scalar ConfiguratorD.host7.wlan[0].mac packetReceivedFromLower:vector(packetBytes):sum 26986
@@ -11238,7 +11246,7 @@ scalar ConfiguratorD.host7.wlan[0].mac packetReceivedFromLower:vector(packetByte
 scalar ConfiguratorD.host7.wlan[0].mac packetReceivedFromLower:vector(packetBytes):stddev 52.951175335128355
 scalar ConfiguratorD.host7.wlan[0].mac packetReceivedFromLower:vector(packetBytes):min 14
 scalar ConfiguratorD.host7.wlan[0].mac packetReceivedFromLower:vector(packetBytes):max 120
-scalar ConfiguratorD.host7.wlan[0].mac packetReceivedFromLower:vector(packetBytes):starttime 1.6592619281970002
+scalar ConfiguratorD.host7.wlan[0].mac packetReceivedFromLower:vector(packetBytes):starttime 1.6665343859710002
 scalar ConfiguratorD.host7.wlan[0].mac packetReceivedFromLower:vector(packetBytes):endtime 99.84759496832902
 scalar ConfiguratorD.host7.wlan[0].mac frameTransmissionOutcome:vector(packetBytes):count 0
 scalar ConfiguratorD.host7.wlan[0].mac frameTransmissionOutcome:vector(packetBytes):sum 0
@@ -11283,7 +11291,7 @@ scalar ConfiguratorD.host7.wlan[0].mac packetDrop:vector(packetBytes):mean 67.08
 scalar ConfiguratorD.host7.wlan[0].mac packetDrop:vector(packetBytes):stddev 53.013562518899576
 scalar ConfiguratorD.host7.wlan[0].mac packetDrop:vector(packetBytes):min 14
 scalar ConfiguratorD.host7.wlan[0].mac packetDrop:vector(packetBytes):max 120
-scalar ConfiguratorD.host7.wlan[0].mac packetDrop:vector(packetBytes):starttime 1.6637279648520003
+scalar ConfiguratorD.host7.wlan[0].mac packetDrop:vector(packetBytes):starttime 1.6710004226260002
 scalar ConfiguratorD.host7.wlan[0].mac packetDrop:vector(packetBytes):endtime 99.84759496832902
 scalar ConfiguratorD.host7.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):count 0
 scalar ConfiguratorD.host7.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):sum 0
@@ -11301,7 +11309,7 @@ scalar ConfiguratorD.host7.wlan[0].mac packetDropNotAddressedToUs:vector(packetB
 scalar ConfiguratorD.host7.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):stddev 53.013562518899576
 scalar ConfiguratorD.host7.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):min 14
 scalar ConfiguratorD.host7.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):max 120
-scalar ConfiguratorD.host7.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):starttime 1.6637279648520003
+scalar ConfiguratorD.host7.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):starttime 1.6710004226260002
 scalar ConfiguratorD.host7.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):endtime 99.84759496832902
 scalar ConfiguratorD.host7.wlan[0].mac packetDropQueueOverflow:vector(packetBytes):count 0
 scalar ConfiguratorD.host7.wlan[0].mac packetDropQueueOverflow:vector(packetBytes):sum 0
@@ -11364,7 +11372,7 @@ scalar ConfiguratorD.host7.wlan[0].radio transmissionState:vector:mean 1
 scalar ConfiguratorD.host7.wlan[0].radio transmissionState:vector:stddev 0.7075469348433548
 scalar ConfiguratorD.host7.wlan[0].radio transmissionState:vector:min 0
 scalar ConfiguratorD.host7.wlan[0].radio transmissionState:vector:max 2
-scalar ConfiguratorD.host7.wlan[0].radio transmissionState:vector:starttime 1.6597719281970003
+scalar ConfiguratorD.host7.wlan[0].radio transmissionState:vector:starttime 1.6670443859710002
 scalar ConfiguratorD.host7.wlan[0].radio transmissionState:vector:endtime 99.84711410010702
 scalar ConfiguratorD.host7.wlan[0].radio radioChannel:vector:count 1
 scalar ConfiguratorD.host7.wlan[0].radio radioChannel:vector:sum 0
@@ -11472,8 +11480,8 @@ scalar ConfiguratorD.host7.udp packetSent:vector(packetBytes):mean 28
 scalar ConfiguratorD.host7.udp packetSent:vector(packetBytes):stddev nan
 scalar ConfiguratorD.host7.udp packetSent:vector(packetBytes):min 28
 scalar ConfiguratorD.host7.udp packetSent:vector(packetBytes):max 28
-scalar ConfiguratorD.host7.udp packetSent:vector(packetBytes):starttime 1.6592619281970002
-scalar ConfiguratorD.host7.udp packetSent:vector(packetBytes):endtime 1.6592619281970002
+scalar ConfiguratorD.host7.udp packetSent:vector(packetBytes):starttime 1.6665343859710002
+scalar ConfiguratorD.host7.udp packetSent:vector(packetBytes):endtime 1.6665343859710002
 scalar ConfiguratorD.host7.udp outgoingDataRate:vector:count 1000
 scalar ConfiguratorD.host7.udp outgoingDataRate:vector:sum 2240
 scalar ConfiguratorD.host7.udp outgoingDataRate:vector:sumweights 1000
@@ -11490,8 +11498,8 @@ scalar ConfiguratorD.host7.udp packetReceived:vector(packetBytes):mean 32
 scalar ConfiguratorD.host7.udp packetReceived:vector(packetBytes):stddev nan
 scalar ConfiguratorD.host7.udp packetReceived:vector(packetBytes):min 32
 scalar ConfiguratorD.host7.udp packetReceived:vector(packetBytes):max 32
-scalar ConfiguratorD.host7.udp packetReceived:vector(packetBytes):starttime 1.6592619281970002
-scalar ConfiguratorD.host7.udp packetReceived:vector(packetBytes):endtime 1.6592619281970002
+scalar ConfiguratorD.host7.udp packetReceived:vector(packetBytes):starttime 1.6665343859710002
+scalar ConfiguratorD.host7.udp packetReceived:vector(packetBytes):endtime 1.6665343859710002
 scalar ConfiguratorD.host7.udp passedUpPk:vector(count):count 2
 scalar ConfiguratorD.host7.udp passedUpPk:vector(count):sum 1
 scalar ConfiguratorD.host7.udp passedUpPk:vector(count):sumweights 2
@@ -11500,7 +11508,7 @@ scalar ConfiguratorD.host7.udp passedUpPk:vector(count):stddev 0.707106781186547
 scalar ConfiguratorD.host7.udp passedUpPk:vector(count):min 0
 scalar ConfiguratorD.host7.udp passedUpPk:vector(count):max 1
 scalar ConfiguratorD.host7.udp passedUpPk:vector(count):starttime 0
-scalar ConfiguratorD.host7.udp passedUpPk:vector(count):endtime 1.6592619281970002
+scalar ConfiguratorD.host7.udp passedUpPk:vector(count):endtime 1.6665343859710002
 scalar ConfiguratorD.host7.udp droppedPkWrongPort:vector(count):count 1
 scalar ConfiguratorD.host7.udp droppedPkWrongPort:vector(count):sum 0
 scalar ConfiguratorD.host7.udp droppedPkWrongPort:vector(count):sumweights 1

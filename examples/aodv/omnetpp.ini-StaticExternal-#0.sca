@@ -1,8 +1,8 @@
 version 3
-run StaticExternal-0-20261118-18:54:58-1241
+run StaticExternal-0-20261129-15:12:11-314965
 attr configname StaticExternal
-attr datetime 20261118-18:54:58
-attr datetimef 20261118-185458
+attr datetime 20261129-15:12:11
+attr datetimef 20261129-151211
 attr experiment StaticExternal
 attr inifile omnetpp.ini
 attr iterationvars ""
@@ -10,19 +10,20 @@ attr iterationvarsd ""
 attr iterationvarsf ""
 attr measurement ""
 attr network AODVNetworkWithEthernet
-attr processid 1241
+attr processid 314965
 attr repetition 0
 attr replication #0
 attr resultdir results
 attr runnumber 0
 attr seedset 0
 config **.param-recording false
-config image-path /home/runner/work/inet/inet/inet/images
+config image-path /opt/workspace-opt/inet-manet-rebase-20261128.jiamCT/model/images
 config output-scalar-file results/omnetpp.ini-StaticExternal-#0.sca
 config output-scalar-precision 17
 config output-vector-file results/omnetpp.ini-StaticExternal-#0.vec
 config output-vector-precision 17
 config record-eventlog false
+config sim-time-limit 50s
 config sim-time-limit 50s
 config description "AODV network with an Ethernet-connected host receiving traffic through a gateway"
 config network AODVNetworkWithEthernet
@@ -60,6 +61,7 @@ config *.visualizer.interfaceTableVisualizer.displayWiredInterfacesAtConnections
 config *.visualizer.interfaceTableVisualizer.format "\"%N %n\""
 config *.visualizer.networkRouteVisualizer.displayRoutes true
 config *.visualizer.networkRouteVisualizer.packetFilter "\"*ping*\""
+config network AODVNetwork
 config num-rngs 3
 config **.mobility.rng-0 1
 config **.wlan[*].mac.rng-0 2
@@ -5772,7 +5774,7 @@ scalar AODVNetworkWithEthernet.host[0].udp packetReceived:vector(packetBytes):st
 scalar AODVNetworkWithEthernet.host[0].udp packetReceived:vector(packetBytes):min 32
 scalar AODVNetworkWithEthernet.host[0].udp packetReceived:vector(packetBytes):max 32
 scalar AODVNetworkWithEthernet.host[0].udp packetReceived:vector(packetBytes):starttime 2.0064056248500006
-scalar AODVNetworkWithEthernet.host[0].udp packetReceived:vector(packetBytes):endtime 44.404891869633005
+scalar AODVNetworkWithEthernet.host[0].udp packetReceived:vector(packetBytes):endtime 44.25709869739501
 scalar AODVNetworkWithEthernet.host[0].udp passedUpPk:vector(count):count 5
 scalar AODVNetworkWithEthernet.host[0].udp passedUpPk:vector(count):sum 10
 scalar AODVNetworkWithEthernet.host[0].udp passedUpPk:vector(count):sumweights 5
@@ -5781,7 +5783,7 @@ scalar AODVNetworkWithEthernet.host[0].udp passedUpPk:vector(count):stddev 1.581
 scalar AODVNetworkWithEthernet.host[0].udp passedUpPk:vector(count):min 0
 scalar AODVNetworkWithEthernet.host[0].udp passedUpPk:vector(count):max 4
 scalar AODVNetworkWithEthernet.host[0].udp passedUpPk:vector(count):starttime 0
-scalar AODVNetworkWithEthernet.host[0].udp passedUpPk:vector(count):endtime 44.404891869633005
+scalar AODVNetworkWithEthernet.host[0].udp passedUpPk:vector(count):endtime 44.25709869739501
 scalar AODVNetworkWithEthernet.host[0].udp droppedPkWrongPort:vector(count):count 1
 scalar AODVNetworkWithEthernet.host[0].udp droppedPkWrongPort:vector(count):sum 0
 scalar AODVNetworkWithEthernet.host[0].udp droppedPkWrongPort:vector(count):sumweights 1
@@ -6141,7 +6143,7 @@ scalar AODVNetworkWithEthernet.host[1].udp packetSent:vector(packetBytes):stddev
 scalar AODVNetworkWithEthernet.host[1].udp packetSent:vector(packetBytes):min 28
 scalar AODVNetworkWithEthernet.host[1].udp packetSent:vector(packetBytes):max 32
 scalar AODVNetworkWithEthernet.host[1].udp packetSent:vector(packetBytes):starttime 2.0060569577220004
-scalar AODVNetworkWithEthernet.host[1].udp packetSent:vector(packetBytes):endtime 44.408424141846005
+scalar AODVNetworkWithEthernet.host[1].udp packetSent:vector(packetBytes):endtime 44.26063096960801
 scalar AODVNetworkWithEthernet.host[1].udp outgoingDataRate:vector:count 500
 scalar AODVNetworkWithEthernet.host[1].udp outgoingDataRate:vector:sum 25920
 scalar AODVNetworkWithEthernet.host[1].udp outgoingDataRate:vector:sumweights 500
@@ -6528,7 +6530,7 @@ scalar AODVNetworkWithEthernet.host[2].udp packetSent:vector(packetBytes):stddev
 scalar AODVNetworkWithEthernet.host[2].udp packetSent:vector(packetBytes):min 32
 scalar AODVNetworkWithEthernet.host[2].udp packetSent:vector(packetBytes):max 32
 scalar AODVNetworkWithEthernet.host[2].udp packetSent:vector(packetBytes):starttime 2.0027440675120003
-scalar AODVNetworkWithEthernet.host[2].udp packetSent:vector(packetBytes):endtime 44.40059137211901
+scalar AODVNetworkWithEthernet.host[2].udp packetSent:vector(packetBytes):endtime 44.252798199881006
 scalar AODVNetworkWithEthernet.host[2].udp outgoingDataRate:vector:count 500
 scalar AODVNetworkWithEthernet.host[2].udp outgoingDataRate:vector:sum 48640
 scalar AODVNetworkWithEthernet.host[2].udp outgoingDataRate:vector:sumweights 500
@@ -6546,7 +6548,7 @@ scalar AODVNetworkWithEthernet.host[2].udp packetReceived:vector(packetBytes):st
 scalar AODVNetworkWithEthernet.host[2].udp packetReceived:vector(packetBytes):min 28
 scalar AODVNetworkWithEthernet.host[2].udp packetReceived:vector(packetBytes):max 32
 scalar AODVNetworkWithEthernet.host[2].udp packetReceived:vector(packetBytes):starttime 2.0064056248500006
-scalar AODVNetworkWithEthernet.host[2].udp packetReceived:vector(packetBytes):endtime 44.408756808974005
+scalar AODVNetworkWithEthernet.host[2].udp packetReceived:vector(packetBytes):endtime 44.26096363673601
 scalar AODVNetworkWithEthernet.host[2].udp passedUpPk:vector(count):count 12
 scalar AODVNetworkWithEthernet.host[2].udp passedUpPk:vector(count):sum 66
 scalar AODVNetworkWithEthernet.host[2].udp passedUpPk:vector(count):sumweights 12
@@ -6555,7 +6557,7 @@ scalar AODVNetworkWithEthernet.host[2].udp passedUpPk:vector(count):stddev 3.605
 scalar AODVNetworkWithEthernet.host[2].udp passedUpPk:vector(count):min 0
 scalar AODVNetworkWithEthernet.host[2].udp passedUpPk:vector(count):max 11
 scalar AODVNetworkWithEthernet.host[2].udp passedUpPk:vector(count):starttime 0
-scalar AODVNetworkWithEthernet.host[2].udp passedUpPk:vector(count):endtime 44.408756808974005
+scalar AODVNetworkWithEthernet.host[2].udp passedUpPk:vector(count):endtime 44.26096363673601
 scalar AODVNetworkWithEthernet.host[2].udp droppedPkWrongPort:vector(count):count 1
 scalar AODVNetworkWithEthernet.host[2].udp droppedPkWrongPort:vector(count):sum 0
 scalar AODVNetworkWithEthernet.host[2].udp droppedPkWrongPort:vector(count):sumweights 1

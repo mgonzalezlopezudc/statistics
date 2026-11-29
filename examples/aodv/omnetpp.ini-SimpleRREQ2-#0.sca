@@ -1,8 +1,8 @@
 version 3
-run SimpleRREQ2-0-20261118-18:54:58-1224
+run SimpleRREQ2-0-20261129-15:12:11-314976
 attr configname SimpleRREQ2
-attr datetime 20261118-18:54:58
-attr datetimef 20261118-185458
+attr datetime 20261129-15:12:11
+attr datetimef 20261129-151211
 attr experiment SimpleRREQ2
 attr inifile omnetpp.ini
 attr iterationvars ""
@@ -10,29 +10,34 @@ attr iterationvarsd ""
 attr iterationvarsf ""
 attr measurement ""
 attr network SimpleRREQ2
-attr processid 1224
+attr processid 314976
 attr repetition 0
 attr replication #0
 attr resultdir results
 attr runnumber 0
 attr seedset 0
 config **.param-recording false
-config image-path /home/runner/work/inet/inet/inet/images
+config image-path /opt/workspace-opt/inet-manet-rebase-20261128.jiamCT/model/images
 config output-scalar-file results/omnetpp.ini-SimpleRREQ2-#0.sca
 config output-scalar-precision 17
 config output-vector-file results/omnetpp.ini-SimpleRREQ2-#0.vec
 config output-vector-precision 17
 config record-eventlog false
 config sim-time-limit 100s
+config sim-time-limit 100s
 config description "demonstrates a single RREQ-RREP exchange with two intermediate nodes"
 config extends SimpleRREQ
 config network SimpleRREQ2
+config sim-time-limit 100s
+config description "demonstrates a single RREQ-RREP exchange"
+config network SimpleRREQ
 config **.wlan[*].radio.transmitter.analogModel.communicationRange 240m
 config **.sender.numApps 1
 config **.sender.app[0].typename PingApp
 config **.sender.app[0].startTime uniform(1s,5s)
 config **.sender.app[0].printPing true
 config **.sender.app[0].destAddr "\"receiver(ipv4)\""
+config network AODVNetwork
 config num-rngs 3
 config **.mobility.rng-0 1
 config **.wlan[*].mac.rng-0 2
@@ -43,6 +48,7 @@ config **.wlan[*].mac.headerLength 23B
 config **.wlan[*].radio.typename GenericRadio
 config **.wlan[*].radio.signalAnalogRepresentation "\"unitDisk\""
 config **.wlan[*].radio.transmitter.headerLength 96b
+config **.wlan[*].radio.transmitter.analogModel.communicationRange 250m
 config **.wlan[*].radio.transmitter.analogModel.interferenceRange 0m
 config **.wlan[*].radio.transmitter.analogModel.detectionRange 0m
 config **.wlan[*].radio.receiver.ignoreInterference true
@@ -452,10 +458,10 @@ scalar SimpleRREQ2.sender.wlan[0].radio symbolErrorRate:histogram:underflows 0
 scalar SimpleRREQ2.sender.wlan[0].radio symbolErrorRate:histogram:overflows 0
 scalar SimpleRREQ2.sender.app[0] rtt:histogram:count 97
 scalar SimpleRREQ2.sender.app[0] rtt:histogram:sumweights 97
-scalar SimpleRREQ2.sender.app[0] rtt:histogram:mean 0.0053579722452371135
-scalar SimpleRREQ2.sender.app[0] rtt:histogram:stddev 0.033993698895616486
+scalar SimpleRREQ2.sender.app[0] rtt:histogram:mean 0.005388531246082474
+scalar SimpleRREQ2.sender.app[0] rtt:histogram:stddev 0.0342946701495074
 scalar SimpleRREQ2.sender.app[0] rtt:histogram:min 0.001906435064
-scalar SimpleRREQ2.sender.app[0] rtt:histogram:max 0.336705541644
+scalar SimpleRREQ2.sender.app[0] rtt:histogram:max 0.33966976472599997
 scalar SimpleRREQ2.sender.app[0] rtt:histogram:numbins 85
 scalar SimpleRREQ2.sender.app[0] rtt:histogram:rangemin 0
 scalar SimpleRREQ2.sender.app[0] rtt:histogram:rangemax 0.425
@@ -1050,12 +1056,12 @@ bin	1	2
 bin	2	0
 statistic SimpleRREQ2.sender.app[0] rtt:histogram
 field count 97
-field mean 0.0053579722452371135
-field stddev 0.033993698895616486
+field mean 0.005388531246082474
+field stddev 0.0342946701495074
 field min 0.001906435064
-field max 0.336705541644
-field sum 0.519723307788
-field sqrsum 0.1137195332604913
+field max 0.33966976472599997
+field sum 0.52268753087
+field sqrsum 0.11572446055572805
 bin	-inf	0
 bin	0	96
 bin	0.005	0
@@ -2518,8 +2524,8 @@ scalar SimpleRREQ2.sender.ipv4.arp arpReplySent:vector(packetBytes):mean 28
 scalar SimpleRREQ2.sender.ipv4.arp arpReplySent:vector(packetBytes):stddev nan
 scalar SimpleRREQ2.sender.ipv4.arp arpReplySent:vector(packetBytes):min 28
 scalar SimpleRREQ2.sender.ipv4.arp arpReplySent:vector(packetBytes):max 28
-scalar SimpleRREQ2.sender.ipv4.arp arpReplySent:vector(packetBytes):starttime 3.525668862251001
-scalar SimpleRREQ2.sender.ipv4.arp arpReplySent:vector(packetBytes):endtime 3.525668862251001
+scalar SimpleRREQ2.sender.ipv4.arp arpReplySent:vector(packetBytes):starttime 3.528633085333001
+scalar SimpleRREQ2.sender.ipv4.arp arpReplySent:vector(packetBytes):endtime 3.528633085333001
 scalar SimpleRREQ2.sender.udp packetSent:vector(packetBytes):count 2
 scalar SimpleRREQ2.sender.udp packetSent:vector(packetBytes):sum 64
 scalar SimpleRREQ2.sender.udp packetSent:vector(packetBytes):sumweights 2
@@ -2528,7 +2534,7 @@ scalar SimpleRREQ2.sender.udp packetSent:vector(packetBytes):stddev 0
 scalar SimpleRREQ2.sender.udp packetSent:vector(packetBytes):min 32
 scalar SimpleRREQ2.sender.udp packetSent:vector(packetBytes):max 32
 scalar SimpleRREQ2.sender.udp packetSent:vector(packetBytes):starttime 3.1982182322990007
-scalar SimpleRREQ2.sender.udp packetSent:vector(packetBytes):endtime 3.519543737316001
+scalar SimpleRREQ2.sender.udp packetSent:vector(packetBytes):endtime 3.5225079603980007
 scalar SimpleRREQ2.sender.udp outgoingDataRate:vector:count 1000
 scalar SimpleRREQ2.sender.udp outgoingDataRate:vector:sum 5120
 scalar SimpleRREQ2.sender.udp outgoingDataRate:vector:sumweights 1000
@@ -2546,7 +2552,7 @@ scalar SimpleRREQ2.sender.udp packetReceived:vector(packetBytes):stddev 2
 scalar SimpleRREQ2.sender.udp packetReceived:vector(packetBytes):min 28
 scalar SimpleRREQ2.sender.udp packetReceived:vector(packetBytes):max 32
 scalar SimpleRREQ2.sender.udp packetReceived:vector(packetBytes):starttime 3.2024913458540007
-scalar SimpleRREQ2.sender.udp packetReceived:vector(packetBytes):endtime 3.5262540289810005
+scalar SimpleRREQ2.sender.udp packetReceived:vector(packetBytes):endtime 3.5292182520630004
 scalar SimpleRREQ2.sender.udp passedUpPk:vector(count):count 5
 scalar SimpleRREQ2.sender.udp passedUpPk:vector(count):sum 10
 scalar SimpleRREQ2.sender.udp passedUpPk:vector(count):sumweights 5
@@ -2555,7 +2561,7 @@ scalar SimpleRREQ2.sender.udp passedUpPk:vector(count):stddev 1.5811388300841898
 scalar SimpleRREQ2.sender.udp passedUpPk:vector(count):min 0
 scalar SimpleRREQ2.sender.udp passedUpPk:vector(count):max 4
 scalar SimpleRREQ2.sender.udp passedUpPk:vector(count):starttime 0
-scalar SimpleRREQ2.sender.udp passedUpPk:vector(count):endtime 3.5262540289810005
+scalar SimpleRREQ2.sender.udp passedUpPk:vector(count):endtime 3.5292182520630004
 scalar SimpleRREQ2.sender.udp droppedPkWrongPort:vector(count):count 1
 scalar SimpleRREQ2.sender.udp droppedPkWrongPort:vector(count):sum 0
 scalar SimpleRREQ2.sender.udp droppedPkWrongPort:vector(count):sumweights 1
@@ -2575,13 +2581,13 @@ scalar SimpleRREQ2.sender.udp droppedPkBadChecksum:vector(count):max 0
 scalar SimpleRREQ2.sender.udp droppedPkBadChecksum:vector(count):starttime 0
 scalar SimpleRREQ2.sender.udp droppedPkBadChecksum:vector(count):endtime 0
 scalar SimpleRREQ2.sender.app[0] rtt:vector:count 97
-scalar SimpleRREQ2.sender.app[0] rtt:vector:sum 0.519723307788
+scalar SimpleRREQ2.sender.app[0] rtt:vector:sum 0.52268753087
 scalar SimpleRREQ2.sender.app[0] rtt:vector:sumweights 97
-scalar SimpleRREQ2.sender.app[0] rtt:vector:mean 0.0053579722452371135
-scalar SimpleRREQ2.sender.app[0] rtt:vector:stddev 0.033993698895616486
+scalar SimpleRREQ2.sender.app[0] rtt:vector:mean 0.005388531246082474
+scalar SimpleRREQ2.sender.app[0] rtt:vector:stddev 0.0342946701495074
 scalar SimpleRREQ2.sender.app[0] rtt:vector:min 0.001906435064
-scalar SimpleRREQ2.sender.app[0] rtt:vector:max 0.336705541644
-scalar SimpleRREQ2.sender.app[0] rtt:vector:starttime 3.5319595508610004
+scalar SimpleRREQ2.sender.app[0] rtt:vector:max 0.33966976472599997
+scalar SimpleRREQ2.sender.app[0] rtt:vector:starttime 3.534923773943001
 scalar SimpleRREQ2.sender.app[0] rtt:vector:endtime 99.19716044428102
 scalar SimpleRREQ2.sender.app[0] numLost:vector:count 0
 scalar SimpleRREQ2.sender.app[0] numLost:vector:sum 0
@@ -2617,7 +2623,7 @@ scalar SimpleRREQ2.sender.app[0] pingRxSeq:vector:mean 48
 scalar SimpleRREQ2.sender.app[0] pingRxSeq:vector:stddev 28.145455524234578
 scalar SimpleRREQ2.sender.app[0] pingRxSeq:vector:min 0
 scalar SimpleRREQ2.sender.app[0] pingRxSeq:vector:max 96
-scalar SimpleRREQ2.sender.app[0] pingRxSeq:vector:starttime 3.5319595508610004
+scalar SimpleRREQ2.sender.app[0] pingRxSeq:vector:starttime 3.534923773943001
 scalar SimpleRREQ2.sender.app[0] pingRxSeq:vector:endtime 99.19716044428102
 scalar SimpleRREQ2.intermediateNodeA.lo[0].lo rcvdPkFromHl:vector(packetBytes):count 0
 scalar SimpleRREQ2.intermediateNodeA.lo[0].lo rcvdPkFromHl:vector(packetBytes):sum 0
@@ -2815,8 +2821,8 @@ scalar SimpleRREQ2.intermediateNodeA.wlan[0].mac packetDropNotAddressedToUs:vect
 scalar SimpleRREQ2.intermediateNodeA.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):stddev 14.142135623730951
 scalar SimpleRREQ2.intermediateNodeA.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):min 51
 scalar SimpleRREQ2.intermediateNodeA.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):max 71
-scalar SimpleRREQ2.intermediateNodeA.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):starttime 4.531179033218001
-scalar SimpleRREQ2.intermediateNodeA.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):endtime 4.531511676501001
+scalar SimpleRREQ2.intermediateNodeA.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):starttime 4.534143256300001
+scalar SimpleRREQ2.intermediateNodeA.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):endtime 4.534475899583001
 scalar SimpleRREQ2.intermediateNodeA.wlan[0].radio radioMode:vector:count 3
 scalar SimpleRREQ2.intermediateNodeA.wlan[0].radio radioMode:vector:sum 4
 scalar SimpleRREQ2.intermediateNodeA.wlan[0].radio radioMode:vector:sumweights 3
@@ -2941,8 +2947,8 @@ scalar SimpleRREQ2.intermediateNodeA.ipv4.arp arpRequestSent:vector(packetBytes)
 scalar SimpleRREQ2.intermediateNodeA.ipv4.arp arpRequestSent:vector(packetBytes):stddev nan
 scalar SimpleRREQ2.intermediateNodeA.ipv4.arp arpRequestSent:vector(packetBytes):min 28
 scalar SimpleRREQ2.intermediateNodeA.ipv4.arp arpRequestSent:vector(packetBytes):max 28
-scalar SimpleRREQ2.intermediateNodeA.ipv4.arp arpRequestSent:vector(packetBytes):starttime 3.525416278886001
-scalar SimpleRREQ2.intermediateNodeA.ipv4.arp arpRequestSent:vector(packetBytes):endtime 3.525416278886001
+scalar SimpleRREQ2.intermediateNodeA.ipv4.arp arpRequestSent:vector(packetBytes):starttime 3.528380501968001
+scalar SimpleRREQ2.intermediateNodeA.ipv4.arp arpRequestSent:vector(packetBytes):endtime 3.528380501968001
 scalar SimpleRREQ2.intermediateNodeA.ipv4.arp arpReplySent:vector(packetBytes):count 1
 scalar SimpleRREQ2.intermediateNodeA.ipv4.arp arpReplySent:vector(packetBytes):sum 28
 scalar SimpleRREQ2.intermediateNodeA.ipv4.arp arpReplySent:vector(packetBytes):sumweights 1
@@ -2960,7 +2966,7 @@ scalar SimpleRREQ2.intermediateNodeA.udp packetSent:vector(packetBytes):stddev 2
 scalar SimpleRREQ2.intermediateNodeA.udp packetSent:vector(packetBytes):min 28
 scalar SimpleRREQ2.intermediateNodeA.udp packetSent:vector(packetBytes):max 32
 scalar SimpleRREQ2.intermediateNodeA.udp packetSent:vector(packetBytes):starttime 3.2021427624890006
-scalar SimpleRREQ2.intermediateNodeA.udp packetSent:vector(packetBytes):endtime 3.5306736991620005
+scalar SimpleRREQ2.intermediateNodeA.udp packetSent:vector(packetBytes):endtime 3.533637922244001
 scalar SimpleRREQ2.intermediateNodeA.udp outgoingDataRate:vector:count 1000
 scalar SimpleRREQ2.intermediateNodeA.udp outgoingDataRate:vector:sum 9600
 scalar SimpleRREQ2.intermediateNodeA.udp outgoingDataRate:vector:sumweights 1000
@@ -2978,7 +2984,7 @@ scalar SimpleRREQ2.intermediateNodeA.udp packetReceived:vector(packetBytes):stdd
 scalar SimpleRREQ2.intermediateNodeA.udp packetReceived:vector(packetBytes):min 28
 scalar SimpleRREQ2.intermediateNodeA.udp packetReceived:vector(packetBytes):max 36
 scalar SimpleRREQ2.intermediateNodeA.udp packetReceived:vector(packetBytes):starttime 3.1985668156640004
-scalar SimpleRREQ2.intermediateNodeA.udp packetReceived:vector(packetBytes):endtime 3.5306736991620005
+scalar SimpleRREQ2.intermediateNodeA.udp packetReceived:vector(packetBytes):endtime 3.533637922244001
 scalar SimpleRREQ2.intermediateNodeA.udp passedUpPk:vector(count):count 8
 scalar SimpleRREQ2.intermediateNodeA.udp passedUpPk:vector(count):sum 28
 scalar SimpleRREQ2.intermediateNodeA.udp passedUpPk:vector(count):sumweights 8
@@ -2987,7 +2993,7 @@ scalar SimpleRREQ2.intermediateNodeA.udp passedUpPk:vector(count):stddev 2.44948
 scalar SimpleRREQ2.intermediateNodeA.udp passedUpPk:vector(count):min 0
 scalar SimpleRREQ2.intermediateNodeA.udp passedUpPk:vector(count):max 7
 scalar SimpleRREQ2.intermediateNodeA.udp passedUpPk:vector(count):starttime 0
-scalar SimpleRREQ2.intermediateNodeA.udp passedUpPk:vector(count):endtime 3.5306736991620005
+scalar SimpleRREQ2.intermediateNodeA.udp passedUpPk:vector(count):endtime 3.533637922244001
 scalar SimpleRREQ2.intermediateNodeA.udp droppedPkWrongPort:vector(count):count 1
 scalar SimpleRREQ2.intermediateNodeA.udp droppedPkWrongPort:vector(count):sum 0
 scalar SimpleRREQ2.intermediateNodeA.udp droppedPkWrongPort:vector(count):sumweights 1
@@ -3050,7 +3056,7 @@ scalar SimpleRREQ2.intermediateNodeB.wlan[0].queue queueLength:vector:stddev 0
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].queue queueLength:vector:min 0
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].queue queueLength:vector:max 0
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].queue queueLength:vector:starttime 0
-scalar SimpleRREQ2.intermediateNodeB.wlan[0].queue queueLength:vector:endtime 4.531179066079001
+scalar SimpleRREQ2.intermediateNodeB.wlan[0].queue queueLength:vector:endtime 4.534143289161001
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].queue queueBitLength:vector:count 10
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].queue queueBitLength:vector:sum 0
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].queue queueBitLength:vector:sumweights 10
@@ -3059,7 +3065,7 @@ scalar SimpleRREQ2.intermediateNodeB.wlan[0].queue queueBitLength:vector:stddev 
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].queue queueBitLength:vector:min 0
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].queue queueBitLength:vector:max 0
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].queue queueBitLength:vector:starttime 0
-scalar SimpleRREQ2.intermediateNodeB.wlan[0].queue queueBitLength:vector:endtime 4.531179066079001
+scalar SimpleRREQ2.intermediateNodeB.wlan[0].queue queueBitLength:vector:endtime 4.534143289161001
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].queue queueingTime:vector:count 5
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].queue queueingTime:vector:sum 0
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].queue queueingTime:vector:sumweights 5
@@ -3068,7 +3074,7 @@ scalar SimpleRREQ2.intermediateNodeB.wlan[0].queue queueingTime:vector:stddev 0
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].queue queueingTime:vector:min 0
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].queue queueingTime:vector:max 0
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].queue queueingTime:vector:starttime 3.2027881799490006
-scalar SimpleRREQ2.intermediateNodeB.wlan[0].queue queueingTime:vector:endtime 4.531179066079001
+scalar SimpleRREQ2.intermediateNodeB.wlan[0].queue queueingTime:vector:endtime 4.534143289161001
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].queue incomingPacketLengths:vector:count 5
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].queue incomingPacketLengths:vector:sum 1664
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].queue incomingPacketLengths:vector:sumweights 5
@@ -3077,7 +3083,7 @@ scalar SimpleRREQ2.intermediateNodeB.wlan[0].queue incomingPacketLengths:vector:
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].queue incomingPacketLengths:vector:min 224
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].queue incomingPacketLengths:vector:max 416
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].queue incomingPacketLengths:vector:starttime 3.2027881799490006
-scalar SimpleRREQ2.intermediateNodeB.wlan[0].queue incomingPacketLengths:vector:endtime 4.531179066079001
+scalar SimpleRREQ2.intermediateNodeB.wlan[0].queue incomingPacketLengths:vector:endtime 4.534143289161001
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].queue incomingDataRate:vector:count 1000
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].queue incomingDataRate:vector:sum 16640
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].queue incomingDataRate:vector:sumweights 1000
@@ -3095,7 +3101,7 @@ scalar SimpleRREQ2.intermediateNodeB.wlan[0].queue outgoingPacketLengths:vector:
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].queue outgoingPacketLengths:vector:min 224
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].queue outgoingPacketLengths:vector:max 416
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].queue outgoingPacketLengths:vector:starttime 3.2027881799490006
-scalar SimpleRREQ2.intermediateNodeB.wlan[0].queue outgoingPacketLengths:vector:endtime 4.531179066079001
+scalar SimpleRREQ2.intermediateNodeB.wlan[0].queue outgoingPacketLengths:vector:endtime 4.534143289161001
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].queue outgoingDataRate:vector:count 1000
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].queue outgoingDataRate:vector:sum 16640
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].queue outgoingDataRate:vector:sumweights 1000
@@ -3149,7 +3155,7 @@ scalar SimpleRREQ2.intermediateNodeB.wlan[0].mac passedUpPk:vector(packetBytes):
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].mac passedUpPk:vector(packetBytes):min 28
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].mac passedUpPk:vector(packetBytes):max 56
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].mac passedUpPk:vector(packetBytes):starttime 3.1985668512290006
-scalar SimpleRREQ2.intermediateNodeB.wlan[0].mac passedUpPk:vector(packetBytes):endtime 4.531179066079001
+scalar SimpleRREQ2.intermediateNodeB.wlan[0].mac passedUpPk:vector(packetBytes):endtime 4.534143289161001
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].mac sentDownPk:vector(packetBytes):count 5
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].mac sentDownPk:vector(packetBytes):sum 323
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].mac sentDownPk:vector(packetBytes):sumweights 5
@@ -3158,7 +3164,7 @@ scalar SimpleRREQ2.intermediateNodeB.wlan[0].mac sentDownPk:vector(packetBytes):
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].mac sentDownPk:vector(packetBytes):min 51
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].mac sentDownPk:vector(packetBytes):max 75
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].mac sentDownPk:vector(packetBytes):starttime 3.2027881799490006
-scalar SimpleRREQ2.intermediateNodeB.wlan[0].mac sentDownPk:vector(packetBytes):endtime 4.531179066079001
+scalar SimpleRREQ2.intermediateNodeB.wlan[0].mac sentDownPk:vector(packetBytes):endtime 4.534143289161001
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].mac rcvdPkFromHl:vector(packetBytes):count 5
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].mac rcvdPkFromHl:vector(packetBytes):sum 208
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].mac rcvdPkFromHl:vector(packetBytes):sumweights 5
@@ -3167,7 +3173,7 @@ scalar SimpleRREQ2.intermediateNodeB.wlan[0].mac rcvdPkFromHl:vector(packetBytes
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].mac rcvdPkFromHl:vector(packetBytes):min 28
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].mac rcvdPkFromHl:vector(packetBytes):max 52
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].mac rcvdPkFromHl:vector(packetBytes):starttime 3.2027881799490006
-scalar SimpleRREQ2.intermediateNodeB.wlan[0].mac rcvdPkFromHl:vector(packetBytes):endtime 4.531179066079001
+scalar SimpleRREQ2.intermediateNodeB.wlan[0].mac rcvdPkFromHl:vector(packetBytes):endtime 4.534143289161001
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].mac rcvdPkFromLl:vector(packetBytes):count 403
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].mac rcvdPkFromLl:vector(packetBytes):sum 42509
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].mac rcvdPkFromLl:vector(packetBytes):sumweights 403
@@ -3230,7 +3236,7 @@ scalar SimpleRREQ2.intermediateNodeB.wlan[0].radio transmissionState:vector:stdd
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].radio transmissionState:vector:min 1
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].radio transmissionState:vector:max 2
 scalar SimpleRREQ2.intermediateNodeB.wlan[0].radio transmissionState:vector:starttime 0
-scalar SimpleRREQ2.intermediateNodeB.wlan[0].radio transmissionState:vector:endtime 4.531511066079001
+scalar SimpleRREQ2.intermediateNodeB.wlan[0].radio transmissionState:vector:endtime 4.5344752891610005
 scalar SimpleRREQ2.intermediateNodeB.wlan[0] packetDropInterfaceDown:vector(packetBytes):count 0
 scalar SimpleRREQ2.intermediateNodeB.wlan[0] packetDropInterfaceDown:vector(packetBytes):sum 0
 scalar SimpleRREQ2.intermediateNodeB.wlan[0] packetDropInterfaceDown:vector(packetBytes):sumweights 0
@@ -3328,8 +3334,8 @@ scalar SimpleRREQ2.intermediateNodeB.ipv4.arp arpRequestSent:vector(packetBytes)
 scalar SimpleRREQ2.intermediateNodeB.ipv4.arp arpRequestSent:vector(packetBytes):stddev 0
 scalar SimpleRREQ2.intermediateNodeB.ipv4.arp arpRequestSent:vector(packetBytes):min 28
 scalar SimpleRREQ2.intermediateNodeB.ipv4.arp arpRequestSent:vector(packetBytes):max 28
-scalar SimpleRREQ2.intermediateNodeB.ipv4.arp arpRequestSent:vector(packetBytes):starttime 3.5306737320230006
-scalar SimpleRREQ2.intermediateNodeB.ipv4.arp arpRequestSent:vector(packetBytes):endtime 4.530673732023001
+scalar SimpleRREQ2.intermediateNodeB.ipv4.arp arpRequestSent:vector(packetBytes):starttime 3.5336379551050006
+scalar SimpleRREQ2.intermediateNodeB.ipv4.arp arpRequestSent:vector(packetBytes):endtime 4.533637955105001
 scalar SimpleRREQ2.intermediateNodeB.ipv4.arp arpReplySent:vector(packetBytes):count 0
 scalar SimpleRREQ2.intermediateNodeB.ipv4.arp arpReplySent:vector(packetBytes):sum 0
 scalar SimpleRREQ2.intermediateNodeB.ipv4.arp arpReplySent:vector(packetBytes):sumweights 0
@@ -3347,7 +3353,7 @@ scalar SimpleRREQ2.intermediateNodeB.udp packetSent:vector(packetBytes):stddev 2
 scalar SimpleRREQ2.intermediateNodeB.udp packetSent:vector(packetBytes):min 28
 scalar SimpleRREQ2.intermediateNodeB.udp packetSent:vector(packetBytes):max 32
 scalar SimpleRREQ2.intermediateNodeB.udp packetSent:vector(packetBytes):starttime 3.2027881799490006
-scalar SimpleRREQ2.intermediateNodeB.udp packetSent:vector(packetBytes):endtime 3.5306737320230006
+scalar SimpleRREQ2.intermediateNodeB.udp packetSent:vector(packetBytes):endtime 3.5336379551050006
 scalar SimpleRREQ2.intermediateNodeB.udp outgoingDataRate:vector:count 1000
 scalar SimpleRREQ2.intermediateNodeB.udp outgoingDataRate:vector:sum 7360
 scalar SimpleRREQ2.intermediateNodeB.udp outgoingDataRate:vector:sumweights 1000
@@ -3365,7 +3371,7 @@ scalar SimpleRREQ2.intermediateNodeB.udp packetReceived:vector(packetBytes):stdd
 scalar SimpleRREQ2.intermediateNodeB.udp packetReceived:vector(packetBytes):min 32
 scalar SimpleRREQ2.intermediateNodeB.udp packetReceived:vector(packetBytes):max 36
 scalar SimpleRREQ2.intermediateNodeB.udp packetReceived:vector(packetBytes):starttime 3.1985668512290006
-scalar SimpleRREQ2.intermediateNodeB.udp packetReceived:vector(packetBytes):endtime 3.5306737320230006
+scalar SimpleRREQ2.intermediateNodeB.udp packetReceived:vector(packetBytes):endtime 3.5336379551050006
 scalar SimpleRREQ2.intermediateNodeB.udp passedUpPk:vector(count):count 7
 scalar SimpleRREQ2.intermediateNodeB.udp passedUpPk:vector(count):sum 21
 scalar SimpleRREQ2.intermediateNodeB.udp passedUpPk:vector(count):sumweights 7
@@ -3374,7 +3380,7 @@ scalar SimpleRREQ2.intermediateNodeB.udp passedUpPk:vector(count):stddev 2.16024
 scalar SimpleRREQ2.intermediateNodeB.udp passedUpPk:vector(count):min 0
 scalar SimpleRREQ2.intermediateNodeB.udp passedUpPk:vector(count):max 6
 scalar SimpleRREQ2.intermediateNodeB.udp passedUpPk:vector(count):starttime 0
-scalar SimpleRREQ2.intermediateNodeB.udp passedUpPk:vector(count):endtime 3.5306737320230006
+scalar SimpleRREQ2.intermediateNodeB.udp passedUpPk:vector(count):endtime 3.5336379551050006
 scalar SimpleRREQ2.intermediateNodeB.udp droppedPkWrongPort:vector(count):count 1
 scalar SimpleRREQ2.intermediateNodeB.udp droppedPkWrongPort:vector(count):sum 0
 scalar SimpleRREQ2.intermediateNodeB.udp droppedPkWrongPort:vector(count):sumweights 1
@@ -3589,7 +3595,7 @@ scalar SimpleRREQ2.receiver.wlan[0].mac packetDropNotAddressedToUs:vector(packet
 scalar SimpleRREQ2.receiver.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):stddev 3.6365491603879847
 scalar SimpleRREQ2.receiver.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):min 71
 scalar SimpleRREQ2.receiver.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):max 107
-scalar SimpleRREQ2.receiver.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):starttime 3.5262540797830004
+scalar SimpleRREQ2.receiver.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):starttime 3.529218302865001
 scalar SimpleRREQ2.receiver.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):endtime 99.19716049508301
 scalar SimpleRREQ2.receiver.wlan[0].radio radioMode:vector:count 3
 scalar SimpleRREQ2.receiver.wlan[0].radio radioMode:vector:sum 4
@@ -3724,8 +3730,8 @@ scalar SimpleRREQ2.receiver.ipv4.arp arpReplySent:vector(packetBytes):mean 28
 scalar SimpleRREQ2.receiver.ipv4.arp arpReplySent:vector(packetBytes):stddev nan
 scalar SimpleRREQ2.receiver.ipv4.arp arpReplySent:vector(packetBytes):min 28
 scalar SimpleRREQ2.receiver.ipv4.arp arpReplySent:vector(packetBytes):max 28
-scalar SimpleRREQ2.receiver.ipv4.arp arpReplySent:vector(packetBytes):starttime 4.530926399051001
-scalar SimpleRREQ2.receiver.ipv4.arp arpReplySent:vector(packetBytes):endtime 4.530926399051001
+scalar SimpleRREQ2.receiver.ipv4.arp arpReplySent:vector(packetBytes):starttime 4.533890622133001
+scalar SimpleRREQ2.receiver.ipv4.arp arpReplySent:vector(packetBytes):endtime 4.533890622133001
 scalar SimpleRREQ2.receiver.udp packetSent:vector(packetBytes):count 4
 scalar SimpleRREQ2.receiver.udp packetSent:vector(packetBytes):sum 124
 scalar SimpleRREQ2.receiver.udp packetSent:vector(packetBytes):sumweights 4
@@ -3734,7 +3740,7 @@ scalar SimpleRREQ2.receiver.udp packetSent:vector(packetBytes):stddev 3.82970843
 scalar SimpleRREQ2.receiver.udp packetSent:vector(packetBytes):min 28
 scalar SimpleRREQ2.receiver.udp packetSent:vector(packetBytes):max 36
 scalar SimpleRREQ2.receiver.udp packetSent:vector(packetBytes):starttime 3.2024913966560007
-scalar SimpleRREQ2.receiver.udp packetSent:vector(packetBytes):endtime 3.5303250649950004
+scalar SimpleRREQ2.receiver.udp packetSent:vector(packetBytes):endtime 3.533289288077001
 scalar SimpleRREQ2.receiver.udp outgoingDataRate:vector:count 1000
 scalar SimpleRREQ2.receiver.udp outgoingDataRate:vector:sum 9920
 scalar SimpleRREQ2.receiver.udp outgoingDataRate:vector:sumweights 1000
@@ -3752,7 +3758,7 @@ scalar SimpleRREQ2.receiver.udp packetReceived:vector(packetBytes):stddev 2.1908
 scalar SimpleRREQ2.receiver.udp packetReceived:vector(packetBytes):min 28
 scalar SimpleRREQ2.receiver.udp packetReceived:vector(packetBytes):max 32
 scalar SimpleRREQ2.receiver.udp packetReceived:vector(packetBytes):starttime 3.2024913966560007
-scalar SimpleRREQ2.receiver.udp packetReceived:vector(packetBytes):endtime 4.531511733107001
+scalar SimpleRREQ2.receiver.udp packetReceived:vector(packetBytes):endtime 4.5344759561890005
 scalar SimpleRREQ2.receiver.udp passedUpPk:vector(count):count 6
 scalar SimpleRREQ2.receiver.udp passedUpPk:vector(count):sum 15
 scalar SimpleRREQ2.receiver.udp passedUpPk:vector(count):sumweights 6
@@ -3761,7 +3767,7 @@ scalar SimpleRREQ2.receiver.udp passedUpPk:vector(count):stddev 1.87082869338697
 scalar SimpleRREQ2.receiver.udp passedUpPk:vector(count):min 0
 scalar SimpleRREQ2.receiver.udp passedUpPk:vector(count):max 5
 scalar SimpleRREQ2.receiver.udp passedUpPk:vector(count):starttime 0
-scalar SimpleRREQ2.receiver.udp passedUpPk:vector(count):endtime 4.531511733107001
+scalar SimpleRREQ2.receiver.udp passedUpPk:vector(count):endtime 4.5344759561890005
 scalar SimpleRREQ2.receiver.udp droppedPkWrongPort:vector(count):count 1
 scalar SimpleRREQ2.receiver.udp droppedPkWrongPort:vector(count):sum 0
 scalar SimpleRREQ2.receiver.udp droppedPkWrongPort:vector(count):sumweights 1
